@@ -342,42 +342,95 @@ body.lounge-page {
    VISUAL POLISH — PREMIUM RADII, SHADOWS & INTERACTIONS
    Layout-specific shapes stay restrained; controls are more rounded.
 ========================================================= */
-body.lounge-page :is(button, .home-booking-button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]) {
+body.lounge-page
+    :is(
+        button,
+        .home-booking-button,
+        [class*="-button"],
+        [class*="-btn"],
+        [class*="-action"],
+        [class*="-enquire"],
+        [class*="-enquiry"],
+        [class*="-cta"]
+    ) {
     border-radius: var(--radius-pill, 999px);
-    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+    transition:
+        transform 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease,
+        background-color 0.28s ease,
+        color 0.28s ease;
 }
-body.lounge-page :is(button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]):hover {
+body.lounge-page
+    :is(
+        button,
+        [class*="-button"],
+        [class*="-btn"],
+        [class*="-action"],
+        [class*="-enquire"],
+        [class*="-enquiry"],
+        [class*="-cta"]
+    ):hover {
     box-shadow: var(--shadow-gold-glow, 0 8px 24px rgba(216, 180, 119, 0.16));
 }
 body.lounge-page :is(input, select, textarea) {
     border-radius: var(--radius-sm, 8px);
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
 }
 body.lounge-page :is(input, select, textarea):focus {
     border-color: var(--color-champagne-gold, #d8b477);
     box-shadow: 0 0 0 3px rgba(216, 180, 119, 0.12);
     outline: none;
 }
-body.lounge-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-detail-item"], [class*="-treatment-card"], [class*="-facility-card"], [class*="-room-card"], [class*="-feature-card"]) {
+body.lounge-page
+    :is(
+        [class*="-card"],
+        [class*="-tile"],
+        [class*="-panel"],
+        [class*="-benefit"],
+        [class*="-detail-item"],
+        [class*="-treatment-card"],
+        [class*="-facility-card"],
+        [class*="-room-card"],
+        [class*="-feature-card"]
+    ) {
     border-radius: var(--radius-lg, 16px);
     box-shadow: var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.24));
-    transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+    transition:
+        transform 0.32s ease,
+        box-shadow 0.32s ease,
+        border-color 0.32s ease;
 }
-body.lounge-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-treatment-card"], [class*="-facility-card"]):hover {
+body.lounge-page
+    :is(
+        [class*="-card"],
+        [class*="-tile"],
+        [class*="-panel"],
+        [class*="-benefit"],
+        [class*="-treatment-card"],
+        [class*="-facility-card"]
+    ):hover {
     box-shadow: var(--shadow-card-hover, 0 18px 42px rgba(0, 0, 0, 0.34));
 }
-body.lounge-page main :is([class*="-card"] img, [class*="-image"], [class*="-photo"], [class*="-gallery"] img) {
+body.lounge-page
+    main
+    :is([class*="-card"] img, [class*="-image"], [class*="-photo"], [class*="-gallery"] img) {
     border-radius: var(--radius-md, 12px);
 }
-body.lounge-page main :is([class*="-hero-image"], [class*="-feature-image"], [class*="-gallery-image"]) {
+body.lounge-page
+    main
+    :is([class*="-hero-image"], [class*="-feature-image"], [class*="-gallery-image"]) {
     overflow: hidden;
 }
 body.lounge-page main :is(a, button):focus-visible {
     outline-offset: 4px;
 }
 @media (prefers-reduced-motion: reduce) {
-    body.lounge-page :is(button, [class*="-button"], [class*="-card"], [class*="-panel"], [class*="-tile"]) {
+    body.lounge-page
+        :is(button, [class*="-button"], [class*="-card"], [class*="-panel"], [class*="-tile"]) {
         transition: none;
     }
 }
-
