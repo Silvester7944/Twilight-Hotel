@@ -1,0 +1,54 @@
+/* DESIGN TOKENS: Shared brand colours and reusable design values. Change here to update the site-wide palette. */
+/* Twilight Hotel design tokens — authoritative shared brand values */
+:root {
+    color-scheme: dark;
+    --color-midnight-navy: #0b1420;
+    --color-elevated-navy: #121f2d;
+    --color-champagne-gold: #d8b477;
+    --color-warm-ivory: #f5efe4;
+    --color-muted-stone: #b9b5ae;
+    --color-antique-gold: #756344;
+    --color-border-gold: rgba(216, 180, 119, 0.35);
+    --color-border-subtle: rgba(185, 181, 174, 0.18);
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body: "Source Sans Pro", Arial, sans-serif;
+    --content-max-width: 1320px;
+    --page-gutter: clamp(20px, 4vw, 48px);
+    --transition-standard: 0.3s ease;
+}
+:where(section, article, [id]) {
+    scroll-margin-top: 100px;
+}
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--color-champagne-gold);
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   POLISHED SURFACES — RADIUS, SHADOWS & SUBTLE GOLD GLOW
+   Keep the visual language consistent across every page.
+========================================================= */
+:root {
+    --radius-xs: 5px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+    --radius-pill: 999px;
+    --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.20);
+    --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.24);
+    --shadow-card-hover: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(216, 180, 119, 0.18);
+    --shadow-gold-glow: 0 0 0 1px rgba(216, 180, 119, 0.24), 0 8px 26px rgba(216, 180, 119, 0.14);
+    --shadow-gold-glow-strong: 0 0 0 1px rgba(216, 180, 119, 0.42), 0 0 24px rgba(216, 180, 119, 0.22);
+}

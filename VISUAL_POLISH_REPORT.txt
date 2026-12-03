@@ -1,0 +1,20 @@
+TWILIGHT HOTEL — VISUAL POLISH REPORT
+=====================================
+
+Changes made
+------------
+- Added shared radius tokens: 5px, 8px, 12px, 16px, 22px and pill-shaped actions.
+- Added restrained surface shadows and champagne-gold glow tokens.
+- Refined shared navigation booking button and mobile menu toggle.
+- Refined footer link hover feedback.
+- Added page-scoped finishing rules to each page stylesheet for buttons, form fields, cards, panels and photography.
+- Kept page-specific class names and page layouts intact.
+- Added reduced-motion handling for new transitions.
+
+Design intent
+-------------
+Primary buttons are more rounded than cards. Cards and panels have a medium-large radius and subtle depth. Form controls remain modestly rounded for usability. Gold glow appears mainly on hover/focus to avoid an over-decorated interface.
+
+Validation
+----------
+A separate ZIP integrity and local-reference validation is performed after packaging. CSS was appended as an enhancement layer so existing page-specific styling remains the base.

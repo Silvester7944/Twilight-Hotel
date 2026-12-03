@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <meta content="#0B1420" name="theme-color" />
+        <meta
+            content="Share feedback about the Twilight Hotel website or guest experience concept."
+            name="description"
+        />
+        <title>Feedback | Twilight Hotel</title>
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B1420'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23D8B477' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23D8B477'%3ET%3C/text%3E%3C/svg%3E"
+        />
+        <meta content="website" property="og:type" />
+        <meta content="Twilight Hotel" property="og:site_name" />
+        <meta content="Feedback | Twilight Hotel" property="og:title" />
+        <meta
+            content="Share feedback about the Twilight Hotel website or guest experience concept."
+            property="og:description"
+        />
+        <meta content="summary_large_image" name="twitter:card" />
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="../Shared/design-tokens.css" rel="stylesheet" />
+        <link href="feedback.css" rel="stylesheet" />
+        <link href="../Shared/navigation.css" rel="stylesheet" />
+        <link href="../Shared/footer.css" rel="stylesheet" />
+        <link rel="stylesheet" href="../assets/fonts/local-fonts.css">
+</head>
+    <body class="feedback-page">
+        <a class="shared-skip-link" href="#main-content"> Skip to main content </a>
+        <header class="home-header shared-site-header" id="shared-site-header">
+            <div class="home-header-container shared-header-container">
+                <a aria-label="Twilight Hotel home" class="home-logo" href="../Home/home.html">
+                    <span aria-hidden="true" class="home-logo-symbol"> T </span>
+                    <span class="home-logo-text">
+                        <span class="home-logo-name"> TWILIGHT </span>
+                        <span class="home-logo-subtitle"> HOTEL </span>
+                    </span>
+                </a>
+                <button
+                    aria-controls="home-navigation"
+                    aria-expanded="false"
+                    aria-label="Open navigation menu"
+                    class="home-menu-toggle shared-menu-toggle"
+                    id="shared-menu-toggle"
+                    type="button"
+                >
+                    <span class="home-menu-line"> </span>
+                    <span class="home-menu-line"> </span>
+                    <span class="home-menu-line"> </span>
+                </button>
+                <nav
+                    aria-label="Main navigation"
+                    class="home-navigation shared-navigation"
+                    id="home-navigation"
+                >
+                    <a class="home-navigation-link" href="../Home/home.html"> Home </a>
+                    <a class="home-navigation-link" href="../Stay/stay.html"> Stay </a>
+                    <a class="home-navigation-link" href="../Dining/dining.html"> Dining </a>
+                    <a class="home-navigation-link" href="../Amenities/amenities.html">
+                        Amenities
+                    </a>
+                    <a class="home-navigation-link" href="../Experiences/experiences.html">
+                        Experiences
+                    </a>
+                    <a class="home-navigation-link" href="../Our%20Story/our-story.html">
+                        Our Story
+                    </a>
+                    <a class="home-navigation-link" href="../Contacts/contact.html"> Contact </a>
+                    <a
+                        class="home-booking-button home-navigation-booking"
+                        href="../Stay/stay.html#stay-availability-section"
+                    >
+                        Book Your Stay
+                    </a>
+                </nav>
+                <a
+                    class="home-booking-button home-desktop-booking"
+                    href="../Stay/stay.html#stay-availability-section"
+                >
+                    Book Your Stay
+                </a>
+            </div>
+        </header>
+        <!-- MAINTENANCE NOTE: Keep page content in this HTML file; shared header/footer markup and behaviour live in Shared/. -->
+        <main class="feedback-main" id="main-content">
+            <!-- SECTION: feedback-hero -->
+            <section class="feedback-hero">
+                <p class="feedback-eyebrow">YOUR THOUGHTS MATTER</p>
+                <h1>Share Your Feedback</h1>
+                <p>
+                    Help us improve the Twilight Hotel website concept and the guest experience it
+                    presents.
+                </p>
+            </section>
+            <!-- SECTION: feedback-panel -->
+            <section aria-labelledby="feedback-form-title" class="feedback-panel">
+                <h2 id="feedback-form-title">Tell Us What You Think</h2>
+                <p class="feedback-note">
+                    This demonstration form does not send or store submissions yet.
+                </p>
+                <form id="feedback-form">
+                    <label for="feedback-audience"> Your feedback relates to </label>
+                    <select id="feedback-audience" name="audience" required="">
+                        <option disabled="" selected="" value="">Select one</option>
+                        <option value="website">Website experience</option>
+                        <option value="guest">Guest experience concept</option>
+                        <option value="both">Both</option>
+                    </select>
+                    <label for="feedback-rating"> Overall impression </label>
+                    <select id="feedback-rating" name="rating" required="">
+                        <option disabled="" selected="" value="">Select a rating</option>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="needs-improvement">Needs improvement</option>
+                    </select>
+                    <label for="feedback-message"> Your comments </label>
+                    <textarea
+                        id="feedback-message"
+                        minlength="10"
+                        name="message"
+                        placeholder="Share what worked well or what could be improved."
+                        required=""
+                        rows="6"
+                    ></textarea>
+                    <button class="feedback-submit" type="submit">Review Feedback</button>
+                    <p aria-live="polite" id="feedback-status" role="status"></p>
+                </form>
+            </section>
+        </main>
+        <footer class="home-footer" id="home-footer">
+            <div class="home-footer-container">
+                <div class="home-footer-main">
+                    <div class="home-footer-brand">
+                        <a
+                            aria-label="Twilight Hotel home"
+                            class="home-logo home-footer-logo"
+                            href="../Home/home.html"
+                        >
+                            <span aria-hidden="true" class="home-logo-symbol"> T </span>
+                            <span class="home-logo-text">
+                                <span class="home-logo-name"> TWILIGHT </span>
+                                <span class="home-logo-subtitle"> HOTEL </span>
+                            </span>
+                        </a>
+                        <p class="home-footer-description">
+                            Where timeless elegance meets thoughtful hospitality, creating memorable
+                            stays for business and leisure.
+                        </p>
+                    </div>
+                    <div class="home-footer-links">
+                        <h2 class="home-footer-heading">Explore</h2>
+                        <a href="../Stay/stay.html"> Stay </a>
+                        <a href="../Dining/dining.html"> Dining </a>
+                        <a href="../Amenities/amenities.html"> Amenities </a>
+                        <a href="../Experiences/experiences.html"> Experiences </a>
+                        <a href="../Our%20Story/our-story.html"> Our Story </a>
+                    </div>
+                    <div class="home-footer-links">
+                        <h2 class="home-footer-heading">Get in Touch</h2>
+                        <a href="../Contacts/contact.html"> Contact Us </a>
+                        <a href="../Contacts/contact.html#contact-message-form">
+                            Make an Enquiry
+                        </a>
+                        <a href="../Contacts/contact.html#contact-location"> Find Us </a>
+                    </div>
+                    <div class="home-footer-links">
+                        <h2 class="home-footer-heading">Information</h2>
+                        <a href="../Contacts/contact.html"> Contact the Hotel </a>
+                        <a href="../Feedback/feedback.html"> Guest Feedback </a>
+                    </div>
+                </div>
+                <div class="home-footer-bottom">
+                    <p>
+                        ©
+                        <span class="home-current-year"> 2026 </span>
+                        Twilight Hotel. All rights reserved.
+                    </p>
+                    <p class="home-footer-tagline">MIDNIGHT ELEGANCE</p>
+                </div>
+            </div>
+        </footer>
+        <script defer="" src="feedback.js"></script>
+        <script defer="" src="../Shared/navigation.js"></script>
+        <script defer="" src="../Shared/footer.js"></script>
+    </body>
+</html>

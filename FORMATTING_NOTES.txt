@@ -1,0 +1,17 @@
+TWILIGHT HOTEL — CODE FORMATTING NOTES
+
+What changed
+- Reformatted all HTML documents for consistent indentation and readable element structure.
+- Reformatted JavaScript files for consistent indentation and spacing.
+- Reformatted CSS files into readable selector/declaration blocks.
+- Preserved separate HTML, CSS, and JavaScript files and the existing folder structure.
+- Preserved existing comments and added clear section comments before HTML content sections and in the Feedback stylesheet.
+- Normalized trailing whitespace and end-of-file newlines.
+
+Validation performed
+- Checked local links and HTML fragment targets with tools/check_links.py.
+- Parsed all JavaScript files with Node.js syntax checks.
+- Parsed all CSS files with PostCSS.
+
+Scope note
+This pass focuses on formatting and maintainability. It is not a full browser-based visual or functional test, and it does not add backend services or change the frontend demo forms into real submissions.

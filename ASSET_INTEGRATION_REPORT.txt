@@ -1,0 +1,15 @@
+TWILIGHT HOTEL — LOCAL ASSET INTEGRATION REPORT
+================================================
+Photographs included: 57
+External Unsplash references converted: 71
+Google Fonts links replaced with local font CSS: 15
+Validated relative local references: 571
+Broken local references: 0
+Project folders: 18
+
+Font caveat:
+Playfair Display is bundled locally. Source Sans 3 font binaries were not available in the supplied asset archive or the build environment; Source Sans Pro is bundled as an explicitly documented local fallback. Google Fonts Source Sans 3 URLs are retained in ASSET_SOURCES.md.
+
+Shared image location: assets/images/Shared/
+Page-specific image location: <page-folder>/images/
+Full image/source mapping: ASSET_SOURCES.md

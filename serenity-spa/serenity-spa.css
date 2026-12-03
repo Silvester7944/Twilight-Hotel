@@ -1,0 +1,595 @@
+/* Serenity Spa page styles. Keep page-specific layout here; shared header/footer styles are in ../Shared/. */
+:root {
+    --spa-midnight: #0b1420;
+    --spa-navy: #121f2d;
+    --spa-navy-light: #1a2a39;
+    --spa-gold: #d8b477;
+    --spa-gold-muted: #b99a66;
+    --spa-ivory: #f5efe4;
+    --spa-stone: #b9b5ae;
+    --spa-walnut: #30271f;
+    --spa-line: rgba(216, 180, 119, 0.28);
+    --spa-serif: "Playfair Display", Georgia, serif;
+    --spa-sans: "Source Sans Pro", Arial, sans-serif;
+}
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+body.serenity-spa-page {
+    margin: 0;
+    background: var(--spa-midnight);
+    color: var(--spa-ivory);
+    font-family: var(--spa-sans);
+    line-height: 1.65;
+}
+a {
+    color: inherit;
+}
+button,
+input {
+    font: inherit;
+}
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--spa-gold);
+    outline-offset: 4px;
+}
+.serenity-spa-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 18px clamp(22px, 6vw, 96px);
+    background: rgba(11, 20, 32, 0.96);
+    border-bottom: 1px solid var(--spa-line);
+    backdrop-filter: blur(14px);
+}
+.serenity-spa-brand {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 1px;
+    text-decoration: none;
+    line-height: 1.15;
+    flex-shrink: 0;
+}
+.serenity-spa-brand-name {
+    font-family: var(--spa-serif);
+    font-size: 1.35rem;
+    letter-spacing: 0.18em;
+}
+.serenity-spa-brand-subtitle {
+    color: var(--spa-gold);
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+}
+.serenity-spa-navigation {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.2vw, 32px);
+}
+.serenity-spa-navigation a {
+    position: relative;
+    padding: 9px 0;
+    color: #d6d2ca;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.serenity-spa-navigation a:hover,
+.serenity-spa-navigation a[aria-current="page"] {
+    color: var(--spa-gold);
+}
+.serenity-spa-navigation a[aria-current="page"]::after {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    left: 0;
+    height: 1px;
+    background: var(--spa-gold);
+    content: "";
+}
+.serenity-spa-menu-toggle {
+    display: none;
+    width: 44px;
+    height: 42px;
+    padding: 10px;
+    border: 1px solid var(--spa-line);
+    background: transparent;
+    cursor: pointer;
+}
+.serenity-spa-menu-toggle span {
+    display: block;
+    height: 1px;
+    margin: 5px 0;
+    background: var(--spa-ivory);
+}
+.serenity-spa-hero {
+    position: relative;
+    min-height: min(790px, calc(100svh - 88px));
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 100px clamp(24px, 10vw, 160px);
+    isolation: isolate;
+}
+.serenity-spa-hero-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 13, 21, 0.88) 0%,
+            rgba(7, 13, 21, 0.58) 48%,
+            rgba(7, 13, 21, 0.16) 100%
+        ),
+        url("images/serenity-spa_spa-interior-detail_image-027.jpg")
+            center 52% / cover no-repeat;
+}
+.serenity-spa-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 150px;
+    background: linear-gradient(transparent, var(--spa-midnight));
+    content: "";
+}
+.serenity-spa-hero-content {
+    max-width: 650px;
+}
+.serenity-spa-eyebrow {
+    margin: 0 0 18px;
+    color: var(--spa-gold);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+.serenity-spa-hero h1 {
+    margin: 0;
+    font-family: var(--spa-serif);
+    font-size: clamp(3.6rem, 8vw, 7.5rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+}
+.serenity-spa-hero-copy {
+    max-width: 540px;
+    margin: 28px 0 34px;
+    color: #e3ded5;
+    font-size: clamp(1.05rem, 1.7vw, 1.22rem);
+}
+.serenity-spa-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 49px;
+    padding: 13px 24px;
+    border: 1px solid var(--spa-gold);
+    background: var(--spa-gold);
+    color: var(--spa-midnight);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+.serenity-spa-button:hover {
+    background: transparent;
+    color: var(--spa-gold);
+    transform: translateY(-2px);
+}
+.serenity-spa-hero-caption {
+    position: absolute;
+    right: clamp(24px, 5vw, 75px);
+    bottom: 38px;
+    color: #e3ded5;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    writing-mode: vertical-rl;
+}
+.serenity-spa-section {
+    padding: clamp(76px, 9vw, 140px) clamp(24px, 8vw, 124px);
+}
+.serenity-spa-intro {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+.serenity-spa-intro h2,
+.serenity-spa-section-heading h2,
+.serenity-spa-experience h2,
+.serenity-spa-enquiry-section h2 {
+    margin: 0;
+    font-family: var(--spa-serif);
+    font-size: clamp(2.3rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.16;
+}
+.serenity-spa-intro h2 em,
+.serenity-spa-experience h2 em {
+    color: var(--spa-gold);
+    font-weight: 400;
+}
+.serenity-spa-intro-copy {
+    max-width: 720px;
+    margin: 28px auto 30px;
+    color: #c9c5bd;
+    font-size: 1.08rem;
+}
+.serenity-spa-rule {
+    width: 70px;
+    height: 1px;
+    margin: 34px auto 18px;
+    background: var(--spa-gold);
+}
+.serenity-spa-small-note {
+    color: var(--spa-gold);
+    font-family: var(--spa-serif);
+    font-size: 1.1rem;
+    font-style: italic;
+}
+.serenity-spa-treatments {
+    background: #101b28;
+}
+.serenity-spa-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 44px;
+    margin-bottom: 38px;
+}
+.serenity-spa-section-heading > p {
+    max-width: 420px;
+    margin: 0 0 7px;
+    color: #c9c5bd;
+}
+.serenity-spa-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 34px;
+}
+.serenity-spa-filter {
+    padding: 9px 17px;
+    border: 1px solid var(--spa-line);
+    background: transparent;
+    color: #d5d0c7;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.serenity-spa-filter:hover,
+.serenity-spa-filter.is-active {
+    border-color: var(--spa-gold);
+    background: rgba(216, 180, 119, 0.12);
+    color: var(--spa-gold);
+}
+.serenity-spa-treatment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+.serenity-spa-treatment-card {
+    min-width: 0;
+    border: 1px solid rgba(216, 180, 119, 0.18);
+    background: #0b1420;
+}
+.serenity-spa-treatment-card[hidden] {
+    display: none;
+}
+.serenity-spa-treatment-image {
+    min-height: 260px;
+    background-position: center;
+    background-size: cover;
+}
+.serenity-spa-treatment-image--massage {
+    background-image: url("images/serenity-spa_spa-treatment-room_image-025.jpg");
+}
+.serenity-spa-treatment-image--facial {
+    background-image: url("images/serenity-spa_massage-wellness_image-026.jpg");
+}
+.serenity-spa-treatment-image--body {
+    background-image: url("images/serenity-spa_spa-interior-detail_image-027.jpg");
+}
+.serenity-spa-treatment-body {
+    padding: 25px 25px 29px;
+}
+.serenity-spa-card-kicker {
+    margin: 0 0 9px;
+    color: var(--spa-gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.serenity-spa-treatment-body h3 {
+    margin: 0 0 12px;
+    font-family: var(--spa-serif);
+    font-size: 1.65rem;
+    font-weight: 400;
+}
+.serenity-spa-treatment-body > p:not(.serenity-spa-card-kicker) {
+    min-height: 78px;
+    margin: 0 0 21px;
+    color: #bdb9b2;
+    font-size: 0.96rem;
+}
+.serenity-spa-text-button,
+.serenity-spa-inline-link {
+    padding: 0 0 5px;
+    border: 0;
+    border-bottom: 1px solid var(--spa-gold-muted);
+    background: transparent;
+    color: var(--spa-gold);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.serenity-spa-text-button span,
+.serenity-spa-inline-link span {
+    margin-left: 8px;
+}
+.serenity-spa-disclaimer {
+    margin: 24px 0 0;
+    color: #928f89;
+    font-size: 0.83rem;
+}
+.serenity-spa-experience {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(40px, 8vw, 120px);
+}
+.serenity-spa-experience-image {
+    min-height: 540px;
+    background: url("images/serenity-spa_spa-treatment_image-028.jpg")
+        center / cover no-repeat;
+}
+.serenity-spa-experience-content > p:not(.serenity-spa-eyebrow) {
+    margin: 26px 0 28px;
+    color: #c9c5bd;
+}
+.serenity-spa-enquiry-section {
+    background: var(--spa-navy);
+    text-align: center;
+}
+.serenity-spa-enquiry-section > p:not(.serenity-spa-eyebrow) {
+    max-width: 620px;
+    margin: 20px auto;
+    color: #c9c5bd;
+}
+.serenity-spa-enquiry-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: center;
+    gap: 12px;
+    max-width: 740px;
+    margin: 34px auto 0;
+    text-align: left;
+}
+.serenity-spa-enquiry-form label {
+    flex-basis: 100%;
+    color: var(--spa-gold);
+    font-size: 0.9rem;
+}
+.serenity-spa-enquiry-form input {
+    flex: 1 1 280px;
+    min-height: 49px;
+    padding: 12px 15px;
+    border: 1px solid var(--spa-line);
+    border-radius: 0;
+    background: var(--spa-midnight);
+    color: var(--spa-ivory);
+}
+.serenity-spa-form-note {
+    font-size: 0.82rem;
+}
+.serenity-spa-footer {
+    padding: 45px clamp(24px, 6vw, 96px) 24px;
+    border-top: 1px solid var(--spa-line);
+    background: #080f18;
+}
+.serenity-spa-footer > p {
+    margin: 18px 0 32px;
+    color: var(--spa-stone);
+    font-family: var(--spa-serif);
+    font-style: italic;
+}
+.serenity-spa-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(216, 180, 119, 0.16);
+    color: #9f9b94;
+    font-size: 0.85rem;
+}
+.serenity-spa-footer-bottom a {
+    color: var(--spa-gold);
+    text-decoration: none;
+}
+@media (max-width: 1050px) {
+    .serenity-spa-header {
+        gap: 20px;
+    }
+    .serenity-spa-navigation {
+        gap: 14px;
+    }
+    .serenity-spa-navigation a {
+        font-size: 0.81rem;
+    }
+    .serenity-spa-treatment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .serenity-spa-experience {
+        gap: 42px;
+    }
+}
+@media (max-width: 780px) {
+    .serenity-spa-header {
+        min-height: 76px;
+        padding: 15px 22px;
+    }
+    .serenity-spa-menu-toggle {
+        display: block;
+    }
+    .serenity-spa-navigation {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 22px 22px;
+        border-bottom: 1px solid var(--spa-line);
+        background: var(--spa-midnight);
+    }
+    .serenity-spa-navigation.is-open {
+        display: flex;
+        flex-direction: column;
+    }
+    .serenity-spa-navigation a {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(216, 180, 119, 0.12);
+        font-size: 0.95rem;
+    }
+    .serenity-spa-navigation a[aria-current="page"]::after {
+        right: auto;
+        width: 35px;
+    }
+    .serenity-spa-hero {
+        min-height: 680px;
+        padding: 90px 28px 110px;
+    }
+    .serenity-spa-hero-image {
+        background-position: 58% center;
+    }
+    .serenity-spa-hero-caption {
+        right: 20px;
+        bottom: 24px;
+    }
+    .serenity-spa-section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .serenity-spa-experience {
+        grid-template-columns: 1fr;
+    }
+    .serenity-spa-experience-image {
+        min-height: 400px;
+        order: 2;
+    }
+}
+@media (max-width: 560px) {
+    .serenity-spa-hero h1 {
+        font-size: clamp(3.4rem, 16vw, 5rem);
+    }
+    .serenity-spa-hero-copy {
+        font-size: 1rem;
+    }
+    .serenity-spa-treatment-grid {
+        grid-template-columns: 1fr;
+    }
+    .serenity-spa-treatment-image {
+        min-height: 250px;
+    }
+    .serenity-spa-treatment-body > p:not(.serenity-spa-card-kicker) {
+        min-height: 0;
+    }
+    .serenity-spa-filters {
+        gap: 8px;
+    }
+    .serenity-spa-filter {
+        padding: 8px 12px;
+        font-size: 0.88rem;
+    }
+    .serenity-spa-experience-image {
+        min-height: 310px;
+    }
+    .serenity-spa-enquiry-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .serenity-spa-enquiry-form input,
+    .serenity-spa-enquiry-form .serenity-spa-button {
+        width: 100%;
+    }
+    .serenity-spa-footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* =========================================================
+   VISUAL POLISH — PREMIUM RADII, SHADOWS & INTERACTIONS
+   Layout-specific shapes stay restrained; controls are more rounded.
+========================================================= */
+body.serenity-spa-page :is(button, .home-booking-button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]) {
+    border-radius: var(--radius-pill, 999px);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+body.serenity-spa-page :is(button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]):hover {
+    box-shadow: var(--shadow-gold-glow, 0 8px 24px rgba(216, 180, 119, 0.16));
+}
+body.serenity-spa-page :is(input, select, textarea) {
+    border-radius: var(--radius-sm, 8px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+body.serenity-spa-page :is(input, select, textarea):focus {
+    border-color: var(--color-champagne-gold, #d8b477);
+    box-shadow: 0 0 0 3px rgba(216, 180, 119, 0.12);
+    outline: none;
+}
+body.serenity-spa-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-detail-item"], [class*="-treatment-card"], [class*="-facility-card"], [class*="-room-card"], [class*="-feature-card"]) {
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.24));
+    transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+body.serenity-spa-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-treatment-card"], [class*="-facility-card"]):hover {
+    box-shadow: var(--shadow-card-hover, 0 18px 42px rgba(0, 0, 0, 0.34));
+}
+body.serenity-spa-page main :is([class*="-card"] img, [class*="-image"], [class*="-photo"], [class*="-gallery"] img) {
+    border-radius: var(--radius-md, 12px);
+}
+body.serenity-spa-page main :is([class*="-hero-image"], [class*="-feature-image"], [class*="-gallery-image"]) {
+    overflow: hidden;
+}
+body.serenity-spa-page main :is(a, button):focus-visible {
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    body.serenity-spa-page :is(button, [class*="-button"], [class*="-card"], [class*="-panel"], [class*="-tile"]) {
+        transition: none;
+    }
+}
+

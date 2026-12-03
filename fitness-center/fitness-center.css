@@ -1,0 +1,494 @@
+/* Fitness Center page styles. Keep page-specific layout here; shared header/footer styles are in ../Shared/. */
+:root {
+    --fc-midnight: #0b1420;
+    --fc-navy: #121f2d;
+    --fc-gold: #d8b477;
+    --fc-ivory: #f5efe4;
+    --fc-stone: #b9b5ae;
+    --fc-muted: #d1cbc0;
+    --fc-line: rgba(216, 180, 119, 0.32);
+    --fc-heading: "Playfair Display", Georgia, serif;
+    --fc-body: "Source Sans Pro", Arial, sans-serif;
+}
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+body.fitness-center-page {
+    margin: 0;
+    background: var(--fc-midnight);
+    color: var(--fc-ivory);
+    font-family: var(--fc-body);
+    font-size: 16px;
+    line-height: 1.7;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+.fitness-center-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 20px clamp(22px, 6vw, 90px);
+    background: rgba(11, 20, 32, 0.96);
+    border-bottom: 1px solid var(--fc-line);
+    backdrop-filter: blur(14px);
+}
+.fitness-center-brand {
+    font-family: var(--fc-heading);
+    font-size: 1.25rem;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+}
+.fitness-center-brand span {
+    display: block;
+    margin-top: -7px;
+    font-family: var(--fc-body);
+    font-size: 0.61rem;
+    letter-spacing: 0.43em;
+    color: var(--fc-gold);
+}
+.fitness-center-navigation {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.2vw, 34px);
+}
+.fitness-center-navigation a {
+    font-size: 0.86rem;
+    color: var(--fc-muted);
+    transition: color 0.2s;
+}
+.fitness-center-navigation a:hover,
+.fitness-center-navigation a.is-current {
+    color: var(--fc-gold);
+}
+.fitness-center-navigation a.is-current {
+    border-bottom: 1px solid var(--fc-gold);
+    padding-bottom: 5px;
+}
+.fitness-center-menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--fc-line);
+    padding: 10px;
+    border-radius: 2px;
+}
+.fitness-center-menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 1px;
+    margin: 5px;
+    background: var(--fc-gold);
+}
+.fitness-center-hero {
+    position: relative;
+    min-height: min(790px, 88vh);
+    display: flex;
+    align-items: center;
+    padding: 90px clamp(24px, 10vw, 150px);
+    overflow: hidden;
+}
+.fitness-center-hero-image {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 14, 23, 0.9) 0%,
+            rgba(7, 14, 23, 0.65) 48%,
+            rgba(7, 14, 23, 0.18) 100%
+        ),
+        linear-gradient(0deg, rgba(7, 14, 23, 0.58), transparent 40%),
+        url("images/fitness-center_fitness-centre-detail_image-023.jpg")
+            center/cover no-repeat;
+    transform: scale(1.01);
+}
+.fitness-center-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+.fitness-center-eyebrow {
+    margin: 0 0 20px;
+    color: var(--fc-gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+.fitness-center-hero h1,
+.fitness-center-section h2 {
+    margin: 0;
+    font-family: var(--fc-heading);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+.fitness-center-hero h1 {
+    font-size: clamp(3.5rem, 7vw, 7rem);
+}
+.fitness-center-hero h1 em,
+.fitness-center-section h2 em {
+    color: var(--fc-gold);
+    font-weight: 400;
+}
+.fitness-center-hero-copy {
+    max-width: 430px;
+    margin: 28px 0 34px;
+    color: #e0dbd2;
+    font-size: 1.08rem;
+}
+.fitness-center-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 13px 25px;
+    border: 1px solid var(--fc-gold);
+    background: var(--fc-gold);
+    color: var(--fc-midnight);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+.fitness-center-button:hover {
+    background: transparent;
+    color: var(--fc-gold);
+}
+.fitness-center-hero-caption {
+    position: absolute;
+    right: clamp(22px, 6vw, 90px);
+    bottom: 28px;
+    color: var(--fc-muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+}
+.fitness-center-section {
+    padding: clamp(75px, 10vw, 145px) clamp(24px, 9vw, 135px);
+}
+.fitness-center-intro {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+.fitness-center-section h2 {
+    font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+}
+.fitness-center-intro > p:last-child {
+    max-width: 650px;
+    margin: 28px auto 0;
+    color: var(--fc-muted);
+    font-size: 1.05rem;
+}
+.fitness-center-facilities {
+    background: #101c29;
+}
+.fitness-center-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+.fitness-center-section-heading > p {
+    max-width: 340px;
+    margin: 0 0 5px;
+    color: var(--fc-muted);
+}
+.fitness-center-facility-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+.fitness-center-facility-card {
+    border: 1px solid var(--fc-line);
+    background: rgba(5, 12, 20, 0.28);
+}
+.fitness-center-card-image {
+    height: 255px;
+    background-position: center;
+    background-size: cover;
+    background-color: var(--fc-navy);
+}
+.fitness-center-card-image--strength {
+    background-image:
+        linear-gradient(0deg, rgba(11, 20, 32, 0.12), rgba(11, 20, 32, 0.12)),
+        url("images/fitness-center_strength-training_image-019.jpg");
+}
+.fitness-center-card-image--cardio {
+    background-image:
+        linear-gradient(0deg, rgba(11, 20, 32, 0.12), rgba(11, 20, 32, 0.12)),
+        url("images/fitness-center_fitness-equipment_image-020.jpg");
+}
+.fitness-center-card-image--stretch {
+    background-image:
+        linear-gradient(0deg, rgba(11, 20, 32, 0.12), rgba(11, 20, 32, 0.12)),
+        url("images/fitness-center_yoga-wellness_image-021.jpg");
+}
+.fitness-center-card-content {
+    padding: 28px;
+}
+.fitness-center-card-number {
+    color: var(--fc-gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+}
+.fitness-center-card-content h3 {
+    margin: 12px 0;
+    font-family: var(--fc-heading);
+    font-size: 1.55rem;
+    font-weight: 400;
+}
+.fitness-center-card-content p {
+    margin: 0;
+    color: var(--fc-muted);
+    font-size: 0.95rem;
+}
+.fitness-center-feature {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(40px, 8vw, 120px);
+}
+.fitness-center-feature-image {
+    min-height: 520px;
+    background:
+        linear-gradient(0deg, rgba(11, 20, 32, 0.1), rgba(11, 20, 32, 0.1)),
+        url("images/fitness-center_spa-sauna-relaxation_image-022.jpg")
+            center/cover no-repeat;
+    border: 1px solid var(--fc-line);
+}
+.fitness-center-feature-content p:not(.fitness-center-eyebrow) {
+    max-width: 480px;
+    color: var(--fc-muted);
+    margin: 25px 0;
+}
+.fitness-center-text-link {
+    display: inline-flex;
+    gap: 18px;
+    align-items: center;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--fc-gold);
+    color: var(--fc-gold);
+    font-size: 0.9rem;
+}
+.fitness-center-text-link span {
+    font-size: 1.1rem;
+}
+.fitness-center-visit {
+    text-align: center;
+    background: #101c29;
+    border-top: 1px solid var(--fc-line);
+    border-bottom: 1px solid var(--fc-line);
+}
+.fitness-center-visit > p:not(.fitness-center-eyebrow) {
+    max-width: 590px;
+    margin: 25px auto;
+    color: var(--fc-muted);
+}
+.fitness-center-button--outline {
+    margin-top: 8px;
+    background: transparent;
+    color: var(--fc-gold);
+}
+.fitness-center-button--outline:hover {
+    background: var(--fc-gold);
+    color: var(--fc-midnight);
+}
+.fitness-center-visit .fitness-center-note {
+    margin-top: 28px !important;
+    font-size: 0.78rem;
+    color: #938f88 !important;
+}
+.fitness-center-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 45px 24px 30px;
+}
+.fitness-center-footer > p {
+    margin: 12px 0;
+    color: var(--fc-muted);
+    font-family: var(--fc-heading);
+    font-style: italic;
+}
+.fitness-center-footer small {
+    margin-top: 15px;
+    color: #918f8a;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+}
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--fc-gold);
+    outline-offset: 4px;
+}
+@media (max-width: 980px) {
+    .fitness-center-header {
+        padding-inline: 24px;
+    }
+    .fitness-center-menu-toggle {
+        display: block;
+    }
+    .fitness-center-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 24px 22px;
+        background: var(--fc-midnight);
+        border-bottom: 1px solid var(--fc-line);
+    }
+    .fitness-center-navigation.is-open {
+        display: flex;
+    }
+    .fitness-center-navigation a {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(216, 180, 119, 0.12);
+    }
+    .fitness-center-navigation a.is-current {
+        border-bottom: 1px solid var(--fc-gold);
+    }
+    .fitness-center-facility-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .fitness-center-facility-card:last-child {
+        grid-column: 1/-1;
+    }
+    .fitness-center-card-image {
+        height: 230px;
+    }
+    .fitness-center-feature {
+        gap: 40px;
+    }
+    .fitness-center-feature-image {
+        min-height: 430px;
+    }
+}
+@media (max-width: 680px) {
+    .fitness-center-hero {
+        min-height: 720px;
+        min-height: 82svh;
+        padding: 75px 25px 95px;
+    }
+    .fitness-center-hero-image {
+        background-position: 58% center;
+        background-image:
+            linear-gradient(90deg, rgba(7, 14, 23, 0.86), rgba(7, 14, 23, 0.42)),
+            linear-gradient(0deg, rgba(7, 14, 23, 0.6), transparent 50%),
+            url("images/fitness-center_fitness-centre-detail_image-023.jpg");
+    }
+    .fitness-center-hero h1 {
+        font-size: clamp(3.4rem, 15vw, 5.5rem);
+    }
+    .fitness-center-hero-caption {
+        font-size: 0.58rem;
+    }
+    .fitness-center-section {
+        padding: 78px 23px;
+    }
+    .fitness-center-section-heading {
+        display: block;
+        margin-bottom: 32px;
+    }
+    .fitness-center-section-heading > p {
+        margin-top: 20px;
+    }
+    .fitness-center-facility-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .fitness-center-facility-card:last-child {
+        grid-column: auto;
+    }
+    .fitness-center-card-image {
+        height: 260px;
+    }
+    .fitness-center-card-content {
+        padding: 24px;
+    }
+    .fitness-center-feature {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .fitness-center-feature-image {
+        min-height: 360px;
+        order: 0;
+    }
+    .fitness-center-feature-content {
+        order: 1;
+    }
+    .fitness-center-visit h2 {
+        font-size: clamp(2.4rem, 10vw, 3.5rem);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   VISUAL POLISH — PREMIUM RADII, SHADOWS & INTERACTIONS
+   Layout-specific shapes stay restrained; controls are more rounded.
+========================================================= */
+body.fitness-center-page :is(button, .home-booking-button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]) {
+    border-radius: var(--radius-pill, 999px);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+body.fitness-center-page :is(button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]):hover {
+    box-shadow: var(--shadow-gold-glow, 0 8px 24px rgba(216, 180, 119, 0.16));
+}
+body.fitness-center-page :is(input, select, textarea) {
+    border-radius: var(--radius-sm, 8px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+body.fitness-center-page :is(input, select, textarea):focus {
+    border-color: var(--color-champagne-gold, #d8b477);
+    box-shadow: 0 0 0 3px rgba(216, 180, 119, 0.12);
+    outline: none;
+}
+body.fitness-center-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-detail-item"], [class*="-treatment-card"], [class*="-facility-card"], [class*="-room-card"], [class*="-feature-card"]) {
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.24));
+    transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+body.fitness-center-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-treatment-card"], [class*="-facility-card"]):hover {
+    box-shadow: var(--shadow-card-hover, 0 18px 42px rgba(0, 0, 0, 0.34));
+}
+body.fitness-center-page main :is([class*="-card"] img, [class*="-image"], [class*="-photo"], [class*="-gallery"] img) {
+    border-radius: var(--radius-md, 12px);
+}
+body.fitness-center-page main :is([class*="-hero-image"], [class*="-feature-image"], [class*="-gallery-image"]) {
+    overflow: hidden;
+}
+body.fitness-center-page main :is(a, button):focus-visible {
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    body.fitness-center-page :is(button, [class*="-button"], [class*="-card"], [class*="-panel"], [class*="-tile"]) {
+        transition: none;
+    }
+}
+

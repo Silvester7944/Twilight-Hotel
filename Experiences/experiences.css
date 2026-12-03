@@ -1,0 +1,995 @@
+/* Experiences page styles. Keep page-specific layout here; shared header/footer styles are in ../Shared/. */
+/* =========================================================
+   TWILIGHT HOTEL — EXPERIENCES PAGE
+   File: experiences.css
+   Design: Midnight Elegance
+========================================================= */
+/* =========================================================
+   1. DESIGN TOKENS & RESET
+========================================================= */
+:root {
+    --experiences-midnight-navy: var(--color-midnight-navy);
+    --experiences-elevated-navy: var(--color-elevated-navy);
+    --experiences-champagne-gold: var(--color-champagne-gold);
+    --experiences-warm-ivory: var(--color-warm-ivory);
+    --experiences-muted-stone: var(--color-muted-stone);
+    --experiences-antique-gold: var(--color-antique-gold);
+    --experiences-heading-font: "Playfair Display", Georgia, serif;
+    --experiences-body-font: "Source Sans Pro", Arial, sans-serif;
+    --experiences-content-width: 1320px;
+    --experiences-page-padding: 48px;
+    --experiences-section-spacing: 64px;
+    --experiences-transition: 0.3s ease;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+body.experiences-page {
+    min-width: 320px;
+    background-color: var(--experiences-midnight-navy);
+    color: var(--experiences-warm-ivory);
+    font-family: var(--experiences-body-font);
+    font-size: 16px;
+    line-height: 1.6;
+}
+.experiences-page img {
+    display: block;
+    max-width: 100%;
+}
+.experiences-page a {
+    color: inherit;
+    text-decoration: none;
+}
+.experiences-page button {
+    font: inherit;
+}
+.experiences-page ul {
+    list-style: none;
+}
+.experiences-page h1,
+.experiences-page h2,
+.experiences-page h3 {
+    font-family: var(--experiences-heading-font);
+    font-weight: 500;
+    line-height: 1.2;
+}
+.experiences-page p {
+    color: var(--experiences-muted-stone);
+}
+.experiences-page a:focus-visible,
+.experiences-page button:focus-visible {
+    outline: 2px solid var(--experiences-champagne-gold);
+    outline-offset: 5px;
+}
+.experiences-page section[id] {
+    scroll-margin-top: 100px;
+}
+/* =========================================================
+   2. HEADER & NAVIGATION
+========================================================= */
+.experiences-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: var(--experiences-midnight-navy);
+    border-bottom: 1px solid var(--experiences-antique-gold);
+}
+.experiences-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    width: min(100% - 64px, 1440px);
+    min-height: 80px;
+    margin: 0 auto;
+}
+/* Brand */
+.experiences-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+}
+.experiences-brand-symbol {
+    color: var(--experiences-champagne-gold);
+    font-family: var(--experiences-heading-font);
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -4px;
+    line-height: 1;
+    padding-right: 4px;
+}
+.experiences-brand-name {
+    color: var(--experiences-champagne-gold);
+    font-family: var(--experiences-heading-font);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    line-height: 1.2;
+}
+/* Desktop navigation */
+.experiences-navigation {
+    margin-left: auto;
+}
+.experiences-navigation-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2vw, 30px);
+}
+.experiences-navigation-link {
+    position: relative;
+    display: inline-block;
+    padding: 29px 0 27px;
+    color: var(--experiences-warm-ivory);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color var(--experiences-transition);
+}
+.experiences-navigation-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 19px;
+    width: 0;
+    height: 2px;
+    background-color: var(--experiences-champagne-gold);
+    transition: width var(--experiences-transition);
+}
+.experiences-navigation-link:hover,
+.experiences-navigation-link-active {
+    color: var(--experiences-champagne-gold);
+}
+.experiences-navigation-link:hover::after,
+.experiences-navigation-link-active::after {
+    width: 100%;
+}
+/* Header enquiry button */
+.experiences-header-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 112px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid var(--experiences-champagne-gold);
+    background-color: var(--experiences-champagne-gold);
+    color: var(--experiences-midnight-navy);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+        background-color var(--experiences-transition),
+        color var(--experiences-transition);
+}
+.experiences-header-action:hover {
+    background-color: transparent;
+    color: var(--experiences-champagne-gold);
+}
+/* Mobile menu button */
+.experiences-menu-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--experiences-antique-gold);
+    background-color: transparent;
+    cursor: pointer;
+}
+.experiences-menu-line {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--experiences-champagne-gold);
+}
+.experiences-mobile-enquiry {
+    display: none;
+}
+/* =========================================================
+   3. HERO SECTION
+========================================================= */
+.experiences-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 350px;
+    height: 380px;
+    max-height: 440px;
+    overflow: hidden;
+    background-color: var(--experiences-elevated-navy);
+}
+.experiences-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 52%;
+}
+.experiences-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(11, 20, 32, 0.88) 0%,
+            rgba(11, 20, 32, 0.68) 38%,
+            rgba(11, 20, 32, 0.24) 75%,
+            rgba(11, 20, 32, 0.15) 100%
+        ),
+        linear-gradient(0deg, rgba(11, 20, 32, 0.28), transparent 60%);
+}
+.experiences-hero-content {
+    width: min(100% - 120px, var(--experiences-content-width));
+    margin: 0 auto;
+    padding: 48px 0;
+}
+.experiences-eyebrow {
+    margin-bottom: 14px;
+    color: var(--experiences-champagne-gold) !important;
+    font-family: var(--experiences-body-font);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+.experiences-hero-heading {
+    margin-bottom: 14px;
+    color: var(--experiences-warm-ivory);
+    font-size: clamp(52px, 5vw, 68px);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+.experiences-hero-description {
+    max-width: 490px;
+    margin-bottom: 25px;
+    color: var(--experiences-warm-ivory) !important;
+    font-size: 18px;
+    line-height: 1.65;
+}
+/* Shared primary button */
+.experiences-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 12px 22px;
+    border: 1px solid var(--experiences-champagne-gold);
+    background-color: var(--experiences-champagne-gold);
+    color: var(--experiences-midnight-navy) !important;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-align: center;
+    transition:
+        background-color var(--experiences-transition),
+        color var(--experiences-transition),
+        transform var(--experiences-transition);
+}
+.experiences-primary-button:hover {
+    background-color: transparent;
+    color: var(--experiences-champagne-gold) !important;
+    transform: translateY(-2px);
+}
+.experiences-primary-button span,
+.experiences-text-link span {
+    display: inline-block;
+    transition: transform var(--experiences-transition);
+}
+.experiences-primary-button:hover span,
+.experiences-text-link:hover span {
+    transform: translateX(4px);
+}
+/* =========================================================
+   4. SIGNATURE EXPERIENCES SECTION
+========================================================= */
+.experiences-signature {
+    padding: var(--experiences-section-spacing) var(--experiences-page-padding);
+    background-color: var(--experiences-midnight-navy);
+}
+/* Section heading */
+.experiences-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 36px;
+    text-align: center;
+}
+.experiences-section-heading h2 {
+    color: var(--experiences-warm-ivory);
+    font-size: clamp(30px, 3vw, 38px);
+    font-weight: 500;
+}
+.experiences-heading-line {
+    display: block;
+    width: 42px;
+    height: 1px;
+    flex-shrink: 0;
+    background-color: var(--experiences-champagne-gold);
+}
+/* Three-column card layout */
+.experiences-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    width: min(100%, var(--experiences-content-width));
+    margin: 0 auto;
+}
+/* Individual card */
+.experiences-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--experiences-antique-gold);
+    background-color: var(--experiences-elevated-navy);
+    transition:
+        border-color var(--experiences-transition),
+        transform var(--experiences-transition);
+}
+.experiences-card:hover {
+    border-color: var(--experiences-champagne-gold);
+    transform: translateY(-4px);
+}
+/* Card image */
+.experiences-card-image-link {
+    display: block;
+    overflow: hidden;
+    background-color: var(--experiences-midnight-navy);
+}
+.experiences-card-image {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.55s ease;
+}
+.experiences-card:hover .experiences-card-image {
+    transform: scale(1.04);
+}
+/* Card content */
+.experiences-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: 20px 22px 22px;
+}
+.experiences-card-title {
+    margin-bottom: 8px;
+    color: var(--experiences-warm-ivory);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+.experiences-card-description {
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.experiences-text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    gap: 9px;
+    margin-top: auto;
+    padding-top: 3px;
+    color: var(--experiences-champagne-gold) !important;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: color var(--experiences-transition);
+}
+.experiences-text-link:hover {
+    color: var(--experiences-warm-ivory) !important;
+}
+/* =========================================================
+   5. CURATED FOR YOU SECTION
+========================================================= */
+.experiences-curated {
+    display: grid;
+    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+    align-items: stretch;
+    background-color: var(--experiences-elevated-navy);
+    border-top: 1px solid var(--experiences-antique-gold);
+    border-bottom: 1px solid var(--experiences-antique-gold);
+}
+.experiences-curated-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 52px 42px 52px max(48px, calc((100vw - 1320px) / 2));
+    min-width: 0;
+}
+.experiences-curated-content .experiences-eyebrow {
+    margin-bottom: 13px;
+}
+.experiences-curated-content h2 {
+    margin-bottom: 18px;
+    color: var(--experiences-champagne-gold);
+    font-size: clamp(31px, 3vw, 40px);
+    font-weight: 500;
+}
+.experiences-curated-description {
+    max-width: 400px;
+    margin-bottom: 25px;
+    font-size: 16px;
+    line-height: 1.8;
+}
+.experiences-curated-image-container {
+    min-width: 0;
+    min-height: 330px;
+    overflow: hidden;
+    background-color: var(--experiences-midnight-navy);
+}
+.experiences-curated-image {
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+.experiences-curated-image-container:hover .experiences-curated-image {
+    transform: scale(1.025);
+}
+/* =========================================================
+   6. FOOTER
+========================================================= */
+.experiences-footer {
+    padding: 30px var(--experiences-page-padding) 0;
+    background-color: var(--experiences-midnight-navy);
+}
+.experiences-footer-container {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr 1fr;
+    align-items: start;
+    gap: 30px;
+    width: min(100%, var(--experiences-content-width));
+    margin: 0 auto;
+    padding-bottom: 26px;
+}
+/* Footer brand */
+.experiences-footer-brand {
+    min-width: 0;
+}
+.experiences-footer-logo {
+    gap: 10px;
+}
+/* Footer navigation */
+.experiences-footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 20px;
+}
+.experiences-footer-links a,
+.experiences-footer-contact-link,
+.experiences-footer-social a {
+    color: var(--experiences-muted-stone);
+    font-size: 12px;
+    transition: color var(--experiences-transition);
+}
+.experiences-footer-links a:hover,
+.experiences-footer-contact-link:hover,
+.experiences-footer-social a:hover {
+    color: var(--experiences-champagne-gold);
+}
+/* Footer contact details */
+.experiences-footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+}
+.experiences-footer-contact-link {
+    overflow-wrap: anywhere;
+}
+/* Footer social links */
+.experiences-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 15px;
+}
+/* Copyright */
+.experiences-footer-bottom {
+    width: min(100%, var(--experiences-content-width));
+    margin: 0 auto;
+    padding: 15px 0 18px;
+    border-top: 1px solid var(--experiences-antique-gold);
+}
+.experiences-footer-bottom p {
+    color: var(--experiences-muted-stone);
+    font-size: 11px;
+    text-align: center;
+}
+/* =========================================================
+   7. SMALL DESKTOP & LARGE TABLET
+========================================================= */
+@media (max-width: 1200px) {
+    :root {
+        --experiences-page-padding: 36px;
+        --experiences-section-spacing: 56px;
+    }
+    .experiences-header-container {
+        width: calc(100% - 48px);
+        gap: 20px;
+    }
+    .experiences-brand {
+        gap: 8px;
+    }
+    .experiences-brand-symbol {
+        font-size: 30px;
+    }
+    .experiences-brand-name {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+    .experiences-navigation-list {
+        gap: 17px;
+    }
+    .experiences-navigation-link {
+        font-size: 13px;
+    }
+    .experiences-header-action {
+        min-width: 96px;
+        padding-inline: 14px;
+    }
+    .experiences-card-grid {
+        gap: 20px;
+    }
+    .experiences-card-content {
+        padding: 18px;
+    }
+    .experiences-card-title {
+        font-size: 20px;
+    }
+    .experiences-curated-content {
+        padding-right: 30px;
+        padding-left: 36px;
+    }
+    .experiences-footer-container {
+        gap: 22px;
+    }
+}
+/* =========================================================
+   8. TABLET NAVIGATION & LAYOUT
+========================================================= */
+@media (max-width: 1023px) {
+    :root {
+        --experiences-page-padding: 30px;
+        --experiences-section-spacing: 52px;
+    }
+    .experiences-header-container {
+        min-height: 76px;
+    }
+    .experiences-menu-toggle {
+        display: flex;
+        order: 3;
+        flex-shrink: 0;
+    }
+    .experiences-header-action {
+        margin-left: auto;
+    }
+    .experiences-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 14px 30px 25px;
+        background-color: var(--experiences-midnight-navy);
+        border-bottom: 1px solid var(--experiences-antique-gold);
+        box-shadow: 0 14px 24px rgba(0, 0, 0, 0.25);
+    }
+    .experiences-navigation.experiences-navigation-open {
+        display: block;
+    }
+    .experiences-navigation-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+    .experiences-navigation-item {
+        border-bottom: 1px solid rgba(117, 99, 68, 0.35);
+    }
+    .experiences-navigation-link {
+        display: block;
+        padding: 13px 0;
+        font-size: 15px;
+    }
+    .experiences-navigation-link::after {
+        bottom: 7px;
+    }
+    .experiences-mobile-enquiry {
+        display: list-item;
+    }
+    .experiences-hero {
+        min-height: 350px;
+        height: 42vw;
+    }
+    .experiences-hero-content {
+        width: calc(100% - 64px);
+    }
+    .experiences-card-grid {
+        gap: 18px;
+    }
+    .experiences-card-image {
+        height: 140px;
+    }
+    .experiences-card-content {
+        padding: 17px 15px 20px;
+    }
+    .experiences-card-title {
+        font-size: 19px;
+    }
+    .experiences-card-description {
+        font-size: 13px;
+    }
+    .experiences-section-heading {
+        gap: 16px;
+    }
+    .experiences-heading-line {
+        width: 30px;
+    }
+    .experiences-curated {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .experiences-curated-content {
+        padding: 36px 25px 36px 30px;
+    }
+    .experiences-curated-content h2 {
+        font-size: 31px;
+    }
+    .experiences-curated-description {
+        font-size: 15px;
+    }
+    .experiences-curated-image-container,
+    .experiences-curated-image {
+        min-height: 310px;
+    }
+    .experiences-footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 36px;
+    }
+}
+/* =========================================================
+   9. MOBILE LAYOUT
+========================================================= */
+@media (max-width: 767px) {
+    :root {
+        --experiences-page-padding: 22px;
+        --experiences-section-spacing: 42px;
+    }
+    body.experiences-page {
+        font-size: 15px;
+    }
+    .experiences-header-container {
+        width: calc(100% - 40px);
+        min-height: 72px;
+        gap: 12px;
+    }
+    .experiences-brand {
+        gap: 8px;
+    }
+    .experiences-brand-symbol {
+        font-size: 29px;
+    }
+    .experiences-brand-name {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+    .experiences-header-action {
+        display: none;
+    }
+    .experiences-menu-toggle {
+        order: 2;
+        width: 44px;
+        height: 44px;
+    }
+    .experiences-navigation {
+        padding: 12px 22px 22px;
+    }
+    .experiences-navigation-link {
+        padding: 13px 0;
+    }
+    /* Hero */
+    .experiences-hero {
+        min-height: 340px;
+        height: 370px;
+        max-height: 400px;
+    }
+    .experiences-hero-image {
+        object-position: 58% center;
+    }
+    .experiences-hero-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(11, 20, 32, 0.84) 0%,
+                rgba(11, 20, 32, 0.58) 70%,
+                rgba(11, 20, 32, 0.34) 100%
+            ),
+            linear-gradient(0deg, rgba(11, 20, 32, 0.38), transparent 75%);
+    }
+    .experiences-hero-content {
+        width: calc(100% - 44px);
+        padding: 36px 0;
+    }
+    .experiences-hero-content .experiences-eyebrow {
+        margin-bottom: 12px;
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+    .experiences-hero-heading {
+        margin-bottom: 13px;
+        font-size: clamp(36px, 9vw, 42px);
+        letter-spacing: -0.4px;
+    }
+    .experiences-hero-description {
+        max-width: 330px;
+        margin-bottom: 23px;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+    .experiences-primary-button {
+        min-height: 46px;
+        padding: 12px 16px;
+        gap: 9px;
+        font-size: 12px;
+    }
+    /* Signature experience cards */
+    .experiences-section-heading {
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+    .experiences-section-heading h2 {
+        font-size: 27px;
+        line-height: 1.3;
+    }
+    .experiences-heading-line {
+        width: 18px;
+    }
+    .experiences-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+    .experiences-card {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        align-items: stretch;
+    }
+    .experiences-card-image-link {
+        height: 100%;
+        min-height: 120px;
+    }
+    .experiences-card-image {
+        width: 100%;
+        height: 100%;
+        min-height: 120px;
+        object-fit: cover;
+    }
+    .experiences-card-content {
+        min-width: 0;
+        padding: 14px 14px 15px;
+    }
+    .experiences-card-title {
+        margin-bottom: 6px;
+        font-size: 18px;
+        line-height: 1.3;
+    }
+    .experiences-card-description {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.55;
+    }
+    .experiences-text-link {
+        gap: 7px;
+        font-size: 12px;
+    }
+    /* Curated feature */
+    .experiences-curated {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .experiences-curated-content {
+        align-items: center;
+        padding: 42px 24px 30px;
+        text-align: center;
+    }
+    .experiences-curated-content .experiences-eyebrow {
+        margin-bottom: 11px;
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+    .experiences-curated-content h2 {
+        margin-bottom: 14px;
+        font-size: 30px;
+    }
+    .experiences-curated-description {
+        max-width: 430px;
+        margin-bottom: 22px;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+    .experiences-curated-image-container {
+        min-height: 0;
+        height: 245px;
+    }
+    .experiences-curated-image {
+        min-height: 0;
+        height: 100%;
+    }
+    /* Footer */
+    .experiences-footer {
+        padding: 28px var(--experiences-page-padding) 0;
+    }
+    .experiences-footer-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-bottom: 25px;
+    }
+    .experiences-footer-brand {
+        display: flex;
+        justify-content: center;
+    }
+    .experiences-footer-logo {
+        justify-content: center;
+    }
+    .experiences-footer-navigation {
+        width: 100%;
+    }
+    .experiences-footer-links {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px 14px;
+        text-align: center;
+    }
+    .experiences-footer-links a,
+    .experiences-footer-contact-link,
+    .experiences-footer-social a {
+        font-size: 12px;
+    }
+    .experiences-footer-contact {
+        align-items: center;
+        gap: 8px;
+    }
+    .experiences-footer-social {
+        justify-content: center;
+        gap: 12px 18px;
+    }
+    .experiences-footer-bottom {
+        padding: 14px 0 16px;
+    }
+    .experiences-footer-bottom p {
+        font-size: 11px;
+    }
+}
+/* =========================================================
+   10. SMALL MOBILE SCREENS
+========================================================= */
+@media (max-width: 380px) {
+    :root {
+        --experiences-page-padding: 17px;
+    }
+    .experiences-header-container {
+        width: calc(100% - 32px);
+    }
+    .experiences-brand-symbol {
+        font-size: 26px;
+    }
+    .experiences-brand-name {
+        font-size: 11px;
+        letter-spacing: 0.8px;
+    }
+    .experiences-hero-content {
+        width: calc(100% - 36px);
+    }
+    .experiences-hero-heading {
+        font-size: 36px;
+    }
+    .experiences-hero-description {
+        font-size: 14px;
+    }
+    .experiences-section-heading {
+        gap: 8px;
+    }
+    .experiences-section-heading h2 {
+        font-size: 24px;
+    }
+    .experiences-heading-line {
+        width: 12px;
+    }
+    .experiences-card {
+        grid-template-columns: 96px minmax(0, 1fr);
+    }
+    .experiences-card-content {
+        padding: 12px 11px;
+    }
+    .experiences-card-title {
+        font-size: 16px;
+    }
+    .experiences-card-description {
+        font-size: 11px;
+    }
+    .experiences-text-link {
+        font-size: 11px;
+    }
+    .experiences-footer-links {
+        gap: 12px 8px;
+    }
+}
+/* =========================================================
+   11. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    .experiences-page *,
+    .experiences-page *::before,
+    .experiences-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================================
+   VISUAL POLISH — PREMIUM RADII, SHADOWS & INTERACTIONS
+   Layout-specific shapes stay restrained; controls are more rounded.
+========================================================= */
+body.experiences-page :is(button, .home-booking-button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]) {
+    border-radius: var(--radius-pill, 999px);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+body.experiences-page :is(button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]):hover {
+    box-shadow: var(--shadow-gold-glow, 0 8px 24px rgba(216, 180, 119, 0.16));
+}
+body.experiences-page :is(input, select, textarea) {
+    border-radius: var(--radius-sm, 8px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+body.experiences-page :is(input, select, textarea):focus {
+    border-color: var(--color-champagne-gold, #d8b477);
+    box-shadow: 0 0 0 3px rgba(216, 180, 119, 0.12);
+    outline: none;
+}
+body.experiences-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-detail-item"], [class*="-treatment-card"], [class*="-facility-card"], [class*="-room-card"], [class*="-feature-card"]) {
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.24));
+    transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+body.experiences-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-treatment-card"], [class*="-facility-card"]):hover {
+    box-shadow: var(--shadow-card-hover, 0 18px 42px rgba(0, 0, 0, 0.34));
+}
+body.experiences-page main :is([class*="-card"] img, [class*="-image"], [class*="-photo"], [class*="-gallery"] img) {
+    border-radius: var(--radius-md, 12px);
+}
+body.experiences-page main :is([class*="-hero-image"], [class*="-feature-image"], [class*="-gallery-image"]) {
+    overflow: hidden;
+}
+body.experiences-page main :is(a, button):focus-visible {
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    body.experiences-page :is(button, [class*="-button"], [class*="-card"], [class*="-panel"], [class*="-tile"]) {
+        transition: none;
+    }
+}
+

@@ -1,0 +1,1348 @@
+/* Home page styles. Keep page-specific layout here; shared header/footer styles are in ../Shared/. */
+/* =========================================================
+   TWILIGHT HOTEL — HOMEPAGE STYLESHEET
+   Design: Midnight Elegance
+   File: home.css
+========================================================= */
+/* =========================================================
+   1. ROOT VARIABLES AND RESET
+========================================================= */
+:root {
+    --home-midnight-navy: #0b1420;
+    --home-elevated-navy: #121f2d;
+    --home-champagne-gold: #d8b477;
+    --home-warm-ivory: #f5efe4;
+    --home-muted-stone: #b9b5ae;
+    --home-antique-gold: #756344;
+    --home-font-heading: "Playfair Display", Georgia, serif;
+    --home-font-body: "Source Sans Pro", Arial, sans-serif;
+    --home-container-width: 1320px;
+    --home-page-padding: 48px;
+    --home-space-xs: 4px;
+    --home-space-sm: 8px;
+    --home-space-md: 16px;
+    --home-space-lg: 24px;
+    --home-space-xl: 32px;
+    --home-space-2xl: 48px;
+    --home-space-3xl: 64px;
+    --home-space-4xl: 88px;
+    --home-transition: 0.3s ease;
+    --home-border: 1px solid rgba(216, 180, 119, 0.25);
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+body.home-page {
+    margin: 0;
+    background-color: var(--home-midnight-navy);
+    color: var(--home-warm-ivory);
+    font-family: var(--home-font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+body.home-page img {
+    display: block;
+    max-width: 100%;
+}
+body.home-page a {
+    color: inherit;
+    text-decoration: none;
+}
+body.home-page button,
+body.home-page input,
+body.home-page select {
+    font: inherit;
+}
+body.home-page button,
+body.home-page a,
+body.home-page input,
+body.home-page select {
+    -webkit-tap-highlight-color: transparent;
+}
+body.home-page button,
+body.home-page input,
+body.home-page select {
+    min-width: 0;
+}
+body.home-page button {
+    cursor: pointer;
+}
+body.home-page h1,
+body.home-page h2,
+body.home-page h3,
+body.home-page p {
+    margin-top: 0;
+}
+body.home-page h1,
+body.home-page h2,
+body.home-page h3 {
+    font-family: var(--home-font-heading);
+    font-weight: 500;
+    line-height: 1.15;
+}
+body.home-page ::selection {
+    background-color: var(--home-champagne-gold);
+    color: var(--home-midnight-navy);
+}
+body.home-page :focus-visible {
+    outline: 2px solid var(--home-champagne-gold);
+    outline-offset: 4px;
+}
+.home-main {
+    overflow: clip;
+}
+.home-section-container,
+.home-header-container,
+.home-footer-container {
+    width: min(calc(100% - (var(--home-page-padding) * 2)), var(--home-container-width));
+    margin-inline: auto;
+}
+/* =========================================================
+   2. HEADER AND NAVIGATION
+========================================================= */
+.home-header {
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+    background-color: var(--home-midnight-navy);
+    border-bottom: var(--home-border);
+}
+.home-header-container {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+.home-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 12px;
+}
+.home-logo-symbol {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--home-champagne-gold);
+    border-radius: 50%;
+    color: var(--home-champagne-gold);
+    font-family: var(--home-font-heading);
+    font-size: 31px;
+    line-height: 1;
+}
+.home-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+.home-logo-name {
+    color: var(--home-warm-ivory);
+    font-family: var(--home-font-heading);
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+.home-logo-subtitle {
+    margin-top: 4px;
+    color: var(--home-champagne-gold);
+    font-size: 9px;
+    letter-spacing: 5px;
+}
+.home-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 1.65vw, 25px);
+}
+.home-navigation-link {
+    position: relative;
+    padding-block: 9px;
+    color: var(--home-muted-stone);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color var(--home-transition);
+}
+.home-navigation-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background-color: var(--home-champagne-gold);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--home-transition);
+}
+.home-navigation-link:hover,
+.home-navigation-link:focus-visible,
+.home-navigation-active {
+    color: var(--home-champagne-gold);
+}
+.home-navigation-link:hover::after,
+.home-navigation-link:focus-visible::after,
+.home-navigation-active::after {
+    transform: scaleX(1);
+}
+.home-booking-button {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border: 1px solid var(--home-champagne-gold);
+    background-color: var(--home-champagne-gold);
+    color: var(--home-midnight-navy) !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    transition:
+        background-color var(--home-transition),
+        color var(--home-transition),
+        border-color var(--home-transition);
+}
+.home-booking-button:hover {
+    border-color: var(--home-warm-ivory);
+    background-color: var(--home-warm-ivory);
+}
+.home-navigation-booking,
+.home-menu-toggle {
+    display: none;
+}
+/* =========================================================
+   3. HERO SECTION
+========================================================= */
+.home-hero {
+    position: relative;
+    min-height: 600px;
+    height: min(650px, 75vh);
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    background-color: var(--home-elevated-navy);
+}
+.home-hero-background,
+.home-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+.home-hero-background {
+    overflow: hidden;
+}
+.home-hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+}
+.home-hero-overlay {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(11, 20, 32, 0.82) 0%,
+            rgba(11, 20, 32, 0.55) 48%,
+            rgba(11, 20, 32, 0.35) 100%
+        ),
+        linear-gradient(0deg, rgba(11, 20, 32, 0.6) 0%, transparent 60%);
+}
+.home-hero-content {
+    width: min(850px, calc(100% - 48px));
+    padding-block: 70px;
+    text-align: center;
+}
+.home-hero-eyebrow,
+.home-section-eyebrow {
+    margin-bottom: 18px;
+    color: var(--home-champagne-gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.6;
+}
+.home-hero-title {
+    max-width: 800px;
+    margin: 0 auto 22px;
+    color: var(--home-warm-ivory);
+    font-size: clamp(54px, 5.1vw, 76px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    text-wrap: balance;
+}
+.home-hero-description {
+    max-width: 600px;
+    margin: 0 auto 34px;
+    color: var(--home-warm-ivory);
+    font-size: 17px;
+    line-height: 1.8;
+}
+.home-hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.home-button {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    transition:
+        background-color var(--home-transition),
+        color var(--home-transition),
+        border-color var(--home-transition);
+}
+.home-button-primary {
+    border-color: var(--home-champagne-gold);
+    background-color: var(--home-champagne-gold);
+    color: var(--home-midnight-navy) !important;
+}
+.home-button-primary:hover {
+    border-color: var(--home-warm-ivory);
+    background-color: var(--home-warm-ivory);
+}
+.home-button-secondary {
+    border-color: rgba(245, 239, 228, 0.8);
+    background-color: rgba(11, 20, 32, 0.2);
+    color: var(--home-warm-ivory);
+}
+.home-button-secondary:hover {
+    border-color: var(--home-champagne-gold);
+    background-color: rgba(11, 20, 32, 0.75);
+    color: var(--home-champagne-gold);
+}
+.home-hero-scroll {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--home-muted-stone);
+    font-size: 9px;
+    letter-spacing: 2px;
+    transform: translateX(-50%);
+}
+.home-scroll-line {
+    width: 1px;
+    height: 30px;
+    background-color: var(--home-champagne-gold);
+}
+/* =========================================================
+   4. BOOKING AND AVAILABILITY PANEL
+========================================================= */
+.home-booking-section {
+    position: relative;
+    z-index: 2;
+    width: min(calc(100% - 64px), 1200px);
+    margin: -1px auto 0;
+    padding: 36px 36px 30px;
+    border: var(--home-border);
+    background-color: var(--home-elevated-navy);
+}
+.home-booking-heading {
+    margin-bottom: 22px;
+    text-align: center;
+}
+.home-booking-heading .home-section-eyebrow {
+    margin-bottom: 6px;
+}
+.home-booking-heading h2 {
+    margin-bottom: 0;
+    color: var(--home-warm-ivory);
+    font-size: 32px;
+}
+.home-booking-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.85fr 1.15fr auto;
+    align-items: end;
+    gap: 16px;
+}
+.home-booking-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.home-booking-field label {
+    color: var(--home-muted-stone);
+    font-size: 12px;
+    font-weight: 500;
+}
+.home-booking-field input,
+.home-booking-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid rgba(185, 181, 174, 0.35);
+    border-radius: 0;
+    background-color: var(--home-midnight-navy);
+    color: var(--home-warm-ivory);
+    font-size: 12px;
+    color-scheme: dark;
+}
+.home-booking-field input:focus,
+.home-booking-field select:focus {
+    border-color: var(--home-champagne-gold);
+    outline: 1px solid var(--home-champagne-gold);
+}
+.home-booking-submit {
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 1px solid var(--home-champagne-gold);
+    background-color: var(--home-champagne-gold);
+    color: var(--home-midnight-navy);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color var(--home-transition);
+}
+.home-booking-submit:hover {
+    background-color: var(--home-warm-ivory);
+}
+.home-booking-feedback {
+    min-height: 0;
+    margin: 14px 0 0;
+    color: var(--home-muted-stone);
+    font-size: 13px;
+    text-align: center;
+}
+/* =========================================================
+   5. SHARED SECTION STYLES
+========================================================= */
+.home-section-title {
+    margin-bottom: 20px;
+    color: var(--home-warm-ivory);
+    font-size: clamp(34px, 3.1vw, 44px);
+    font-weight: 400;
+    text-wrap: balance;
+}
+.home-text-link {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--home-antique-gold);
+    color: var(--home-champagne-gold);
+    font-size: 12px;
+    font-weight: 600;
+    transition:
+        gap var(--home-transition),
+        border-color var(--home-transition),
+        color var(--home-transition);
+}
+.home-text-link:hover {
+    gap: 16px;
+    border-color: var(--home-champagne-gold);
+    color: var(--home-warm-ivory);
+}
+/* =========================================================
+   6. WELCOME SECTION
+========================================================= */
+.home-welcome-section {
+    padding: 86px 24px 80px;
+    background-color: var(--home-midnight-navy);
+    text-align: center;
+}
+.home-welcome-container {
+    width: min(100%, 780px);
+    margin-inline: auto;
+}
+.home-welcome-container .home-section-eyebrow {
+    margin-bottom: 16px;
+}
+.home-welcome-container .home-section-title {
+    margin-bottom: 22px;
+}
+.home-welcome-description {
+    max-width: 720px;
+    margin: 0 auto 24px;
+    color: var(--home-muted-stone);
+    font-size: 16px;
+    line-height: 1.95;
+}
+.home-welcome-container .home-text-link {
+    margin-inline: auto;
+}
+.home-welcome-divider {
+    width: 70px;
+    height: 1px;
+    margin: 42px auto 0;
+    background-color: var(--home-antique-gold);
+}
+/* =========================================================
+   7. FEATURED EXPERIENCES
+========================================================= */
+.home-experiences-section {
+    padding: 76px 0 88px;
+    background-color: var(--home-elevated-navy);
+}
+.home-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 42px;
+}
+.home-section-heading > div {
+    max-width: 620px;
+}
+.home-section-heading .home-section-eyebrow {
+    margin-bottom: 14px;
+}
+.home-section-heading .home-section-title {
+    margin-bottom: 0;
+}
+.home-section-intro {
+    max-width: 410px;
+    margin-bottom: 4px;
+    color: var(--home-muted-stone);
+    font-size: 14px;
+    line-height: 1.9;
+}
+.home-experiences-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+.home-experience-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(216, 180, 119, 0.12);
+    background-color: var(--home-midnight-navy);
+    transition:
+        border-color var(--home-transition),
+        transform var(--home-transition);
+}
+.home-experience-card:hover {
+    border-color: rgba(216, 180, 119, 0.55);
+    transform: translateY(-4px);
+}
+.home-experience-image-link {
+    display: block;
+    overflow: hidden;
+    background-color: var(--home-elevated-navy);
+}
+.home-experience-image {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+.home-experience-card:hover .home-experience-image {
+    transform: scale(1.04);
+}
+.home-experience-content {
+    padding: 24px 20px 28px;
+}
+.home-card-number {
+    margin-bottom: 12px;
+    color: var(--home-champagne-gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+.home-experience-title {
+    margin-bottom: 14px;
+    color: var(--home-warm-ivory);
+    font-size: 25px;
+    font-weight: 500;
+}
+.home-experience-description {
+    min-height: 82px;
+    margin-bottom: 22px;
+    color: var(--home-muted-stone);
+    font-size: 13px;
+    line-height: 1.9;
+}
+/* =========================================================
+   8. FEATURED HOTEL EXPERIENCE
+========================================================= */
+.home-feature-section {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: stretch;
+    background-color: var(--home-midnight-navy);
+}
+.home-feature-image-container {
+    min-height: 440px;
+    overflow: hidden;
+    background-color: var(--home-elevated-navy);
+}
+.home-feature-image {
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    object-fit: cover;
+}
+.home-feature-content {
+    align-self: center;
+    padding: 64px clamp(32px, 5vw, 84px);
+}
+.home-feature-content .home-section-eyebrow {
+    margin-bottom: 18px;
+}
+.home-feature-content .home-section-title {
+    margin-bottom: 24px;
+}
+.home-feature-description {
+    margin-bottom: 18px;
+    color: var(--home-muted-stone);
+    font-size: 15px;
+    line-height: 1.95;
+}
+.home-feature-content .home-button {
+    margin-top: 12px;
+}
+/* =========================================================
+   9. WHY CHOOSE TWILIGHT
+========================================================= */
+.home-highlights-section {
+    padding: 84px 24px 90px;
+    background-color: var(--home-elevated-navy);
+    text-align: center;
+}
+.home-highlights-container {
+    width: min(100%, 1050px);
+    margin-inline: auto;
+}
+.home-highlights-section .home-section-title {
+    margin-bottom: 18px;
+}
+.home-highlights-intro {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--home-muted-stone);
+    font-size: 15px;
+    line-height: 1.9;
+}
+.home-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px;
+    margin-top: 54px;
+}
+.home-highlight-item {
+    padding: 24px 20px;
+    border-top: 1px solid var(--home-antique-gold);
+}
+.home-highlight-icon {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--home-champagne-gold);
+    font-family: var(--home-font-heading);
+    font-size: 34px;
+    line-height: 1.2;
+}
+.home-highlight-item h3 {
+    margin-bottom: 12px;
+    color: var(--home-warm-ivory);
+    font-size: 24px;
+    font-weight: 500;
+}
+.home-highlight-item p {
+    margin-bottom: 0;
+    color: var(--home-muted-stone);
+    font-size: 13px;
+    line-height: 1.9;
+}
+/* =========================================================
+   10. FINAL BOOKING CTA
+========================================================= */
+.home-final-cta {
+    padding: 70px 24px 82px;
+    border-top: var(--home-border);
+    background-color: var(--home-midnight-navy);
+    text-align: center;
+}
+.home-final-cta-container {
+    width: min(100%, 760px);
+    margin-inline: auto;
+}
+.home-final-cta-divider {
+    width: 70px;
+    height: 2px;
+    display: block;
+    margin: 0 auto 30px;
+    background-color: var(--home-champagne-gold);
+}
+.home-final-cta .home-section-eyebrow {
+    margin-bottom: 16px;
+}
+.home-final-cta-title {
+    margin-bottom: 18px;
+    color: var(--home-warm-ivory);
+    font-size: clamp(34px, 3.2vw, 44px);
+    font-weight: 400;
+    text-wrap: balance;
+}
+.home-final-cta-description {
+    max-width: 560px;
+    margin: 0 auto 30px;
+    color: var(--home-muted-stone);
+    font-size: 15px;
+    line-height: 1.9;
+}
+.home-final-cta-button {
+    min-width: 210px;
+}
+/* =========================================================
+   11. FOOTER
+========================================================= */
+.home-footer {
+    padding: 60px 0 0;
+    border-top: var(--home-border);
+    background-color: var(--home-midnight-navy);
+}
+.home-footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 0.9fr 0.9fr;
+    gap: 48px;
+    padding-bottom: 48px;
+}
+.home-footer-brand {
+    max-width: 340px;
+}
+.home-footer-logo {
+    margin-bottom: 20px;
+}
+.home-footer-description {
+    margin-bottom: 0;
+    color: var(--home-muted-stone);
+    font-size: 13px;
+    line-height: 1.9;
+}
+.home-footer-links {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+}
+.home-footer-heading {
+    margin-bottom: 8px;
+    color: var(--home-champagne-gold);
+    font-family: var(--home-font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+.home-footer-links a {
+    max-width: 100%;
+    color: var(--home-muted-stone);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    transition: color var(--home-transition);
+}
+.home-footer-links a:hover {
+    color: var(--home-champagne-gold);
+}
+.home-footer-bottom {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 20px;
+    border-top: 1px solid rgba(185, 181, 174, 0.18);
+}
+.home-footer-bottom p {
+    margin-bottom: 0;
+    color: var(--home-muted-stone);
+    font-size: 11px;
+}
+.home-footer-tagline {
+    color: var(--home-champagne-gold) !important;
+    font-size: 10px !important;
+    letter-spacing: 2px;
+}
+/* =========================================================
+   12. LARGE DESKTOP — 1280px AND ABOVE
+========================================================= */
+@media (min-width: 1280px) {
+    .home-hero {
+        height: 650px;
+    }
+    .home-experience-content {
+        padding-inline: 22px;
+    }
+}
+/* =========================================================
+   13. DESKTOP AND TABLET — 1024px TO 1279px
+========================================================= */
+@media (max-width: 1279px) {
+    :root {
+        --home-page-padding: 32px;
+    }
+    .home-header-container {
+        gap: 20px;
+    }
+    .home-logo {
+        gap: 9px;
+    }
+    .home-logo-symbol {
+        width: 38px;
+        height: 38px;
+        font-size: 27px;
+    }
+    .home-logo-name {
+        font-size: 22px;
+        letter-spacing: 1.5px;
+    }
+    .home-logo-subtitle {
+        font-size: 8px;
+        letter-spacing: 4px;
+    }
+    .home-navigation {
+        gap: 15px;
+    }
+    .home-navigation-link {
+        font-size: 12px;
+    }
+    .home-booking-button {
+        padding-inline: 16px;
+        font-size: 12px;
+    }
+    .home-experiences-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+    .home-experience-image {
+        height: 260px;
+    }
+    .home-experience-description {
+        min-height: 0;
+    }
+    .home-footer-main {
+        gap: 30px;
+    }
+}
+/* =========================================================
+   14. TABLET — 768px TO 1023px
+========================================================= */
+@media (max-width: 1023px) {
+    :root {
+        --home-page-padding: 28px;
+    }
+    .home-header-container {
+        position: relative;
+        min-height: 74px;
+        gap: 16px;
+    }
+    .home-menu-toggle {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px;
+        border: 1px solid rgba(216, 180, 119, 0.4);
+        background-color: transparent;
+    }
+    .home-menu-line {
+        width: 21px;
+        height: 1px;
+        display: block;
+        background-color: var(--home-champagne-gold);
+        transition:
+            transform var(--home-transition),
+            opacity var(--home-transition);
+    }
+    .home-menu-toggle[aria-expanded="true"] .home-menu-line:first-child {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .home-menu-toggle[aria-expanded="true"] .home-menu-line:nth-child(2) {
+        opacity: 0;
+    }
+    .home-menu-toggle[aria-expanded="true"] .home-menu-line:last-child {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+    .home-desktop-booking {
+        display: none;
+    }
+    .home-navigation {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        z-index: 1001;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 24px 24px;
+        border: var(--home-border);
+        background-color: var(--home-midnight-navy);
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2);
+    }
+    .home-navigation.home-navigation-open {
+        display: flex;
+    }
+    .home-navigation-link {
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(185, 181, 174, 0.12);
+        font-size: 14px;
+        white-space: normal;
+    }
+    .home-navigation-link::after {
+        display: none;
+    }
+    .home-navigation-booking {
+        display: flex;
+        margin-top: 18px;
+    }
+    .home-hero {
+        min-height: 560px;
+        height: 70vh;
+    }
+    .home-hero-title {
+        font-size: clamp(48px, 7vw, 66px);
+    }
+    .home-booking-section {
+        width: calc(100% - 48px);
+        padding: 30px 26px;
+    }
+    .home-booking-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+    .home-booking-submit {
+        width: 100%;
+        grid-column: 1 / -1;
+    }
+    .home-welcome-section {
+        padding-block: 68px;
+    }
+    .home-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .home-section-intro {
+        max-width: 650px;
+    }
+    .home-feature-section {
+        grid-template-columns: 1fr 1fr;
+    }
+    .home-feature-image-container,
+    .home-feature-image {
+        min-height: 420px;
+    }
+    .home-feature-content {
+        padding: 44px 32px;
+    }
+    .home-feature-content .home-section-title {
+        font-size: 34px;
+    }
+    .home-highlights-grid {
+        gap: 18px;
+    }
+    .home-footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+    }
+    .home-footer-brand {
+        max-width: 420px;
+    }
+}
+/* =========================================================
+   15. MOBILE — 480px TO 767px
+========================================================= */
+@media (max-width: 767px) {
+    :root {
+        --home-page-padding: 24px;
+    }
+    body.home-page {
+        font-size: 15px;
+    }
+    .home-header-container {
+        min-height: 72px;
+    }
+    .home-logo-symbol {
+        width: 36px;
+        height: 36px;
+        font-size: 25px;
+    }
+    .home-logo-name {
+        font-size: 21px;
+    }
+    .home-hero {
+        min-height: 540px;
+        height: 72svh;
+        max-height: 650px;
+    }
+    .home-hero-image {
+        object-position: 58% center;
+    }
+    .home-hero-overlay {
+        background: linear-gradient(
+            0deg,
+            rgba(11, 20, 32, 0.82) 0%,
+            rgba(11, 20, 32, 0.48) 70%,
+            rgba(11, 20, 32, 0.38) 100%
+        );
+    }
+    .home-hero-content {
+        width: calc(100% - 40px);
+        padding-block: 54px;
+    }
+    .home-hero-eyebrow {
+        margin-bottom: 18px;
+        font-size: 10px;
+        letter-spacing: 2.3px;
+    }
+    .home-hero-title {
+        max-width: 480px;
+        margin-bottom: 20px;
+        font-size: clamp(40px, 8vw, 52px);
+        letter-spacing: -0.5px;
+    }
+    .home-hero-description {
+        max-width: 420px;
+        margin-bottom: 28px;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+    .home-hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .home-hero-actions .home-button {
+        width: min(100%, 320px);
+        min-height: 49px;
+        margin-inline: auto;
+    }
+    .home-hero-scroll {
+        bottom: 12px;
+    }
+    .home-booking-section {
+        width: calc(100% - 32px);
+        margin-top: 20px;
+        padding: 26px 20px;
+    }
+    .home-booking-heading h2 {
+        font-size: 29px;
+    }
+    .home-booking-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+    .home-booking-field input,
+    .home-booking-field select {
+        min-height: 49px;
+        font-size: 14px;
+    }
+    .home-booking-field label {
+        font-size: 12px;
+    }
+    .home-booking-submit {
+        min-height: 50px;
+        margin-top: 4px;
+    }
+    .home-welcome-section {
+        padding: 56px 24px;
+    }
+    .home-welcome-container .home-section-title {
+        font-size: 34px;
+    }
+    .home-welcome-description {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+    .home-experiences-section {
+        padding-block: 58px 64px;
+    }
+    .home-section-heading {
+        margin-bottom: 30px;
+    }
+    .home-section-title {
+        font-size: 34px;
+    }
+    .home-section-intro {
+        font-size: 14px;
+    }
+    .home-experiences-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+    .home-experience-image {
+        height: 230px;
+    }
+    .home-experience-content {
+        padding: 22px 20px 26px;
+    }
+    .home-experience-title {
+        font-size: 25px;
+    }
+    .home-experience-description {
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+    .home-feature-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .home-feature-image-container,
+    .home-feature-image {
+        min-height: 0;
+        height: 250px;
+    }
+    .home-feature-content {
+        padding: 42px 24px 48px;
+    }
+    .home-feature-content .home-section-title {
+        font-size: 33px;
+    }
+    .home-feature-description {
+        font-size: 14px;
+    }
+    .home-highlights-section {
+        padding: 58px 24px 64px;
+    }
+    .home-highlights-section .home-section-title {
+        font-size: 33px;
+    }
+    .home-highlights-intro {
+        font-size: 14px;
+    }
+    .home-highlights-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        margin-top: 34px;
+    }
+    .home-highlight-item {
+        padding: 24px 12px;
+    }
+    .home-highlight-item h3 {
+        font-size: 23px;
+    }
+    .home-highlight-item p {
+        max-width: 360px;
+        margin-inline: auto;
+        font-size: 14px;
+    }
+    .home-final-cta {
+        padding: 56px 24px 62px;
+    }
+    .home-final-cta-title {
+        font-size: 35px;
+    }
+    .home-final-cta-description {
+        font-size: 14px;
+    }
+    .home-final-cta-button {
+        width: min(100%, 320px);
+    }
+    .home-footer {
+        padding-top: 42px;
+    }
+    .home-footer-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding-bottom: 34px;
+    }
+    .home-footer-brand {
+        max-width: 100%;
+    }
+    .home-footer-description {
+        max-width: 420px;
+    }
+    .home-footer-links {
+        gap: 9px;
+    }
+    .home-footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding-block: 20px;
+    }
+}
+/* =========================================================
+   16. SMALL MOBILE — 320px TO 479px
+========================================================= */
+@media (max-width: 479px) {
+    :root {
+        --home-page-padding: 20px;
+    }
+    .home-header-container {
+        min-height: 68px;
+    }
+    .home-logo {
+        gap: 8px;
+    }
+    .home-logo-symbol {
+        width: 32px;
+        height: 32px;
+        font-size: 23px;
+    }
+    .home-logo-name {
+        font-size: 19px;
+        letter-spacing: 1.2px;
+    }
+    .home-logo-subtitle {
+        margin-top: 3px;
+        font-size: 7px;
+        letter-spacing: 3.5px;
+    }
+    .home-menu-toggle {
+        width: 42px;
+        height: 42px;
+    }
+    .home-hero {
+        min-height: 520px;
+        height: 76svh;
+    }
+    .home-hero-content {
+        width: calc(100% - 36px);
+        padding-block: 48px;
+    }
+    .home-hero-title {
+        font-size: clamp(37px, 10vw, 44px);
+        line-height: 1.12;
+    }
+    .home-hero-description {
+        font-size: 14px;
+    }
+    .home-hero-scroll {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+    .home-booking-section {
+        width: calc(100% - 24px);
+        padding: 24px 16px;
+    }
+    .home-booking-heading h2 {
+        font-size: 27px;
+    }
+    .home-welcome-section {
+        padding: 48px 20px;
+    }
+    .home-welcome-container .home-section-title {
+        font-size: 30px;
+    }
+    .home-section-container {
+        width: calc(100% - 40px);
+    }
+    .home-experiences-section {
+        padding-block: 48px 54px;
+    }
+    .home-section-title {
+        font-size: 30px;
+    }
+    .home-experience-image {
+        height: 200px;
+    }
+    .home-experience-content {
+        padding: 20px 17px 24px;
+    }
+    .home-experience-title {
+        font-size: 23px;
+    }
+    .home-feature-image-container,
+    .home-feature-image {
+        height: 210px;
+    }
+    .home-feature-content {
+        padding: 36px 20px 42px;
+    }
+    .home-feature-content .home-section-title {
+        font-size: 30px;
+    }
+    .home-highlights-section {
+        padding: 48px 20px 54px;
+    }
+    .home-highlights-section .home-section-title {
+        font-size: 30px;
+    }
+    .home-final-cta {
+        padding: 48px 20px 54px;
+    }
+    .home-final-cta-title {
+        font-size: 31px;
+    }
+    .home-footer-container {
+        width: calc(100% - 40px);
+    }
+}
+/* =========================================================
+   17. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    body.home-page *,
+    body.home-page *::before,
+    body.home-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================================
+   VISUAL POLISH — PREMIUM RADII, SHADOWS & INTERACTIONS
+   Layout-specific shapes stay restrained; controls are more rounded.
+========================================================= */
+body.home-page :is(button, .home-booking-button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]) {
+    border-radius: var(--radius-pill, 999px);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+body.home-page :is(button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]):hover {
+    box-shadow: var(--shadow-gold-glow, 0 8px 24px rgba(216, 180, 119, 0.16));
+}
+body.home-page :is(input, select, textarea) {
+    border-radius: var(--radius-sm, 8px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+body.home-page :is(input, select, textarea):focus {
+    border-color: var(--color-champagne-gold, #d8b477);
+    box-shadow: 0 0 0 3px rgba(216, 180, 119, 0.12);
+    outline: none;
+}
+body.home-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-detail-item"], [class*="-treatment-card"], [class*="-facility-card"], [class*="-room-card"], [class*="-feature-card"]) {
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.24));
+    transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+body.home-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-treatment-card"], [class*="-facility-card"]):hover {
+    box-shadow: var(--shadow-card-hover, 0 18px 42px rgba(0, 0, 0, 0.34));
+}
+body.home-page main :is([class*="-card"] img, [class*="-image"], [class*="-photo"], [class*="-gallery"] img) {
+    border-radius: var(--radius-md, 12px);
+}
+body.home-page main :is([class*="-hero-image"], [class*="-feature-image"], [class*="-gallery-image"]) {
+    overflow: hidden;
+}
+body.home-page main :is(a, button):focus-visible {
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    body.home-page :is(button, [class*="-button"], [class*="-card"], [class*="-panel"], [class*="-tile"]) {
+        transition: none;
+    }
+}
+

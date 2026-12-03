@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <meta content="#0B1420" name="theme-color" />
+        <meta
+            content="Discover the luxurious rooms and suites at Twilight Hotel. Experience exceptional comfort, elegant interiors and thoughtful hospitality in the heart of the city."
+            name="description"
+        />
+        <title>Our Stays | Twilight Hotel</title>
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B1420'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23D8B477' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23D8B477'%3ET%3C/text%3E%3C/svg%3E"
+        />
+        <meta content="website" property="og:type" />
+        <meta content="Twilight Hotel" property="og:site_name" />
+        <meta content="Our Stays | Twilight Hotel" property="og:title" />
+        <meta
+            content="Discover the luxurious rooms and suites at Twilight Hotel. Experience exceptional comfort, elegant interiors and thoughtful hospitality in the heart of the city."
+            property="og:description"
+        />
+        <meta content="summary_large_image" name="twitter:card" />
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="../Shared/design-tokens.css" rel="stylesheet" />
+        <link href="stay.css" rel="stylesheet" />
+        <link href="../Shared/navigation.css" rel="stylesheet" />
+        <link href="../Shared/footer.css" rel="stylesheet" />
+        <link rel="stylesheet" href="../assets/fonts/local-fonts.css">
+</head>
+    <body class="stay-page">
+        <a class="shared-skip-link" href="#main-content"> Skip to main content </a>
+        <!-- HEADER AND NAVIGATION -->
+        <header class="home-header shared-site-header" id="shared-site-header">
+            <div class="home-header-container shared-header-container">
+                <a aria-label="Twilight Hotel home" class="home-logo" href="../Home/home.html">
+                    <span aria-hidden="true" class="home-logo-symbol"> T </span>
+                    <span class="home-logo-text">
+                        <span class="home-logo-name"> TWILIGHT </span>
+                        <span class="home-logo-subtitle"> HOTEL </span>
+                    </span>
+                </a>
+                <button
+                    aria-controls="home-navigation"
+                    aria-expanded="false"
+                    aria-label="Open navigation menu"
+                    class="home-menu-toggle shared-menu-toggle"
+                    id="shared-menu-toggle"
+                    type="button"
+                >
+                    <span class="home-menu-line"> </span>
+                    <span class="home-menu-line"> </span>
+                    <span class="home-menu-line"> </span>
+                </button>
+                <nav
+                    aria-label="Main navigation"
+                    class="home-navigation shared-navigation"
+                    id="home-navigation"
+                >
+                    <a class="home-navigation-link" href="../Home/home.html"> Home </a>
+                    <a
+                        aria-current="page"
+                        class="home-navigation-link home-navigation-active"
+                        href="../Stay/stay.html"
+                    >
+                        Stay
+                    </a>
+                    <a class="home-navigation-link" href="../Dining/dining.html"> Dining </a>
+                    <a class="home-navigation-link" href="../Amenities/amenities.html">
+                        Amenities
+                    </a>
+                    <a class="home-navigation-link" href="../Experiences/experiences.html">
+                        Experiences
+                    </a>
+                    <a class="home-navigation-link" href="../Our%20Story/our-story.html">
+                        Our Story
+                    </a>
+                    <a class="home-navigation-link" href="../Contacts/contact.html"> Contact </a>
+                    <a
+                        class="home-booking-button home-navigation-booking"
+                        href="../Stay/stay.html#stay-availability-section"
+                    >
+                        Book Your Stay
+                    </a>
+                </nav>
+                <a
+                    class="home-booking-button home-desktop-booking"
+                    href="../Stay/stay.html#stay-availability-section"
+                >
+                    Book Your Stay
+                </a>
+            </div>
+        </header>
+        <!-- MAINTENANCE NOTE: Keep page content in this HTML file; shared header/footer markup and behaviour live in Shared/. -->
+        <main class="stay-main-content" id="main-content">
+            <!-- HERO SECTION -->
+            <section class="stay-hero-section" id="stay-hero-section">
+                <div class="stay-hero-background">
+                    <img
+                        alt="Luxurious hotel bedroom with elegant furnishings, warm lighting and panoramic city views"
+                        class="stay-hero-image"
+                        decoding="async"
+                        fetchpriority="high"
+                        src="../assets/images/Shared/shared-home-stay_hotel-bedroom-hero_image-034.jpg"
+                    />
+                </div>
+                <div class="stay-hero-content">
+                    <p class="stay-hero-eyebrow">The Twilight Hotel Collection</p>
+                    <h1 class="stay-hero-title">Our Stays</h1>
+                    <p class="stay-hero-description">
+                        Experience unparalleled comfort in the heart of the city.
+                    </p>
+                    <a class="stay-hero-action" href="#stay-room-collection">
+                        Explore Our Rooms
+                        <span aria-hidden="true"> → </span>
+                    </a>
+                </div>
+            </section>
+            <!-- AVAILABILITY PANEL -->
+            <section
+                aria-label="Plan your stay"
+                class="stay-availability-section"
+                id="stay-availability-section"
+            >
+                <form class="stay-availability-form" id="stay-availability-form">
+                    <div class="stay-booking-field">
+                        <label class="stay-booking-label" for="stay-arrival-date">
+                            <span aria-hidden="true" class="stay-booking-icon">
+                                <svg
+                                    fill="none"
+                                    height="1em"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.6"
+                                    viewbox="0 0 24 24"
+                                    width="1em"
+                                >
+                                    <rect height="16" rx="1" width="18" x="3" y="5"></rect>
+                                    <path d="M3 10H21M8 3V7M16 3V7"></path>
+                                </svg>
+                            </span>
+                            <span class="stay-booking-text"> Arrival </span>
+                        </label>
+                        <input
+                            autocomplete="off"
+                            class="stay-booking-input"
+                            id="stay-arrival-date"
+                            name="arrivalDate"
+                            required=""
+                            type="date"
+                        />
+                    </div>
+                    <div class="stay-booking-field">
+                        <label class="stay-booking-label" for="stay-departure-date">
+                            <span aria-hidden="true" class="stay-booking-icon">
+                                <svg
+                                    fill="none"
+                                    height="1em"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.6"
+                                    viewbox="0 0 24 24"
+                                    width="1em"
+                                >
+                                    <rect height="16" rx="1" width="18" x="3" y="5"></rect>
+                                    <path d="M3 10H21M8 3V7M16 3V7"></path>
+                                </svg>
+                            </span>
+                            <span class="stay-booking-text"> Departure </span>
+                        </label>
+                        <input
+                            autocomplete="off"
+                            class="stay-booking-input"
+                            id="stay-departure-date"
+                            name="departureDate"
+                            required=""
+                            type="date"
+                        />
+                    </div>
+                    <div class="stay-booking-field">
+                        <label class="stay-booking-label" for="stay-guest-count">
+                            <span aria-hidden="true" class="stay-booking-icon">
+                                <svg
+                                    fill="none"
+                                    height="1em"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.6"
+                                    viewbox="0 0 24 24"
+                                    width="1em"
+                                >
+                                    <circle cx="12" cy="8" r="3.5"></circle>
+                                    <path d="M5 20C5 16.5 8 14 12 14C16 14 19 16.5 19 20"></path>
+                                </svg>
+                            </span>
+                            <span class="stay-booking-text"> Guests </span>
+                        </label>
+                        <select
+                            class="stay-booking-select"
+                            id="stay-guest-count"
+                            name="guestCount"
+                            required=""
+                        >
+                            <option value="1">1 Adult</option>
+                            <option selected="" value="2">2 Adults</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6 Guests</option>
+                        </select>
+                    </div>
+                    <button
+                        class="stay-availability-button"
+                        id="stay-availability-button"
+                        type="submit"
+                    >
+                        Check Availability
+                    </button>
+                </form>
+                <p
+                    aria-live="polite"
+                    class="stay-availability-feedback"
+                    id="stay-availability-feedback"
+                    role="status"
+                ></p>
+            </section>
+            <!-- ROOM COLLECTION -->
+            <section
+                aria-labelledby="stay-collection-title"
+                class="stay-room-collection"
+                id="stay-room-collection"
+            >
+                <div class="stay-section-heading">
+                    <span aria-hidden="true" class="stay-heading-decoration"> </span>
+                    <h2 class="stay-section-title" id="stay-collection-title">
+                        Our Room Collection
+                    </h2>
+                    <span aria-hidden="true" class="stay-heading-decoration"> </span>
+                </div>
+                <div class="stay-room-grid">
+                    <article class="stay-room-card" id="stay-deluxe-card">
+                        <a
+                            aria-label="Enquire about the Deluxe Room"
+                            class="stay-room-image-link"
+                            href="../Contacts/contact.html?room=deluxe#contact-message-form"
+                        >
+                            <img
+                                alt="Deluxe Room with a king bed and soft lighting"
+                                class="stay-room-image"
+                                decoding="async"
+                                loading="lazy"
+                                src="../assets/images/Shared/shared-home-stay_hotel-bedroom-hero_image-034.jpg"
+                            />
+                        </a>
+                        <div class="stay-room-information">
+                            <h3 class="stay-room-title">Deluxe Room</h3>
+                            <p class="stay-room-description">
+                                A refined room designed for a comfortable city stay.
+                            </p>
+                            <ul aria-label="Deluxe Room details" class="stay-room-features">
+                                <li class="stay-room-feature">
+                                    <span aria-hidden="true" class="stay-feature-icon">
+                                        <svg
+                                            fill="none"
+                                            height="1em"
+                                            stroke="currentColor"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="1.6"
+                                            viewbox="0 0 24 24"
+                                            width="1em"
+                                        >
+                                            <path
+                                                d="M3 17V10C3 8.9 3.9 8 5 8H19C20.1 8 21 8.9 21 10V17M3 14H21M6 8V6C6 5.4 6.4 5 7 5H10C10.6 5 11 5.4 11 6V8M13 8V6C13 5.4 13.4 5 14 5H17C17.6 5 18 5.4 18 6V8"
+                                            ></path>
+                                        </svg>
+                                    </span>
+                                    <span> King bed </span>
+                                </li>
+                            </ul>
+                            <a
+                                class="stay-room-details-link"
+                                href="../Contacts/contact.html?room=deluxe#contact-message-form"
+                            >
+                                Enquire About This Room
+                                <span aria-hidden="true"> → </span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="stay-room-card" id="stay-executive-card">
+                        <a
+                            aria-label="Enquire about the Executive Room"
+                            class="stay-room-image-link"
+                            href="../Contacts/contact.html?room=executive#contact-message-form"
+                        >
+                            <img
+                                alt="Warm contemporary hotel interior with carefully selected furnishings"
+                                class="stay-room-image"
+                                decoding="async"
+                                loading="lazy"
+                                src="images/stay_suite-interior-wide_image-055.jpg"
+                            />
+                        </a>
+                        <div class="stay-room-information">
+                            <h3 class="stay-room-title">Executive Room</h3>
+                            <p class="stay-room-description">
+                                A polished setting suited to work and relaxation.
+                            </p>
+                            <ul aria-label="Executive Room details" class="stay-room-features">
+                                <li class="stay-room-feature">
+                                    <span aria-hidden="true" class="stay-feature-icon">
+                                        <svg
+                                            fill="none"
+                                            height="1em"
+                                            stroke="currentColor"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="1.6"
+                                            viewbox="0 0 24 24"
+                                            width="1em"
+                                        >
+                                            <path
+                                                d="M3 17V10C3 8.9 3.9 8 5 8H19C20.1 8 21 8.9 21 10V17M3 14H21M6 8V6C6 5.4 6.4 5 7 5H10C10.6 5 11 5.4 11 6V8M13 8V6C13 5.4 13.4 5 14 5H17C17.6 5 18 5.4 18 6V8"
+                                            ></path>
+                                        </svg>
+                                    </span>
+                                    <span> King bed </span>
+                                </li>
+                            </ul>
+                            <a
+                                class="stay-room-details-link"
+                                href="../Contacts/contact.html?room=executive#contact-message-form"
+                            >
+                                Enquire About This Room
+                                <span aria-hidden="true"> → </span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="stay-room-card" id="stay-junior-suite-card">
+                        <a
+                            aria-label="Enquire about the Junior Suite"
+                            class="stay-room-image-link"
+                            href="../Contacts/contact.html?room=junior-suite#contact-message-form"
+                        >
+                            <img
+                                alt="Junior Suite with a comfortable sitting area"
+                                class="stay-room-image"
+                                decoding="async"
+                                loading="lazy"
+                                src="images/stay_designer-room-interior_image-053.jpg"
+                            />
+                        </a>
+                        <div class="stay-room-information">
+                            <h3 class="stay-room-title">Junior Suite</h3>
+                            <p class="stay-room-description">
+                                A suite-style stay with room to settle in.
+                            </p>
+                            <ul aria-label="Junior Suite details" class="stay-room-features">
+                                <li class="stay-room-feature">
+                                    <span aria-hidden="true" class="stay-feature-icon">
+                                        <svg
+                                            fill="none"
+                                            height="1em"
+                                            stroke="currentColor"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="1.6"
+                                            viewbox="0 0 24 24"
+                                            width="1em"
+                                        >
+                                            <path
+                                                d="M3 17V10C3 8.9 3.9 8 5 8H19C20.1 8 21 8.9 21 10V17M3 14H21M6 8V6C6 5.4 6.4 5 7 5H10C10.6 5 11 5.4 11 6V8M13 8V6C13 5.4 13.4 5 14 5H17C17.6 5 18 5.4 18 6V8"
+                                            ></path>
+                                        </svg>
+                                    </span>
+                                    <span> King bed </span>
+                                </li>
+                            </ul>
+                            <a
+                                class="stay-room-details-link"
+                                href="../Contacts/contact.html?room=junior-suite#contact-message-form"
+                            >
+                                Enquire About This Room
+                                <span aria-hidden="true"> → </span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="stay-room-card" id="stay-signature-suite-card">
+                        <a
+                            aria-label="Enquire about the Signature Suite"
+                            class="stay-room-image-link"
+                            href="../Contacts/contact.html?room=signature-suite#contact-message-form"
+                        >
+                            <img
+                                alt="Elegant architectural interior with warm lighting and refined details"
+                                class="stay-room-image"
+                                decoding="async"
+                                loading="lazy"
+                                src="images/stay_luxury-room-detail_image-054.jpg"
+                            />
+                        </a>
+                        <div class="stay-room-information">
+                            <h3 class="stay-room-title">Signature Suite</h3>
+                            <p class="stay-room-description">
+                                A distinctive suite experience with considered details.
+                            </p>
+                            <ul aria-label="Signature Suite details" class="stay-room-features">
+                                <li class="stay-room-feature">
+                                    <span aria-hidden="true" class="stay-feature-icon">
+                                        <svg
+                                            fill="none"
+                                            height="1em"
+                                            stroke="currentColor"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="1.6"
+                                            viewbox="0 0 24 24"
+                                            width="1em"
+                                        >
+                                            <path
+                                                d="M3 17V10C3 8.9 3.9 8 5 8H19C20.1 8 21 8.9 21 10V17M3 14H21M6 8V6C6 5.4 6.4 5 7 5H10C10.6 5 11 5.4 11 6V8M13 8V6C13 5.4 13.4 5 14 5H17C17.6 5 18 5.4 18 6V8"
+                                            ></path>
+                                        </svg>
+                                    </span>
+                                    <span> King bed </span>
+                                </li>
+                            </ul>
+                            <a
+                                class="stay-room-details-link"
+                                href="../Contacts/contact.html?room=signature-suite#contact-message-form"
+                            >
+                                Enquire About This Room
+                                <span aria-hidden="true"> → </span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <!-- PROMOTIONAL SECTION -->
+            <section
+                aria-labelledby="stay-promotion-title"
+                class="stay-promotion-section"
+                id="stay-promotion-section"
+            >
+                <div class="stay-promotion-background">
+                    <img
+                        alt="Signature suite interior with elegant furnishings"
+                        class="stay-promotion-image"
+                        decoding="async"
+                        loading="lazy"
+                        src="images/stay_suite-interior-wide_image-055.jpg"
+                    />
+                </div>
+                <div class="stay-promotion-content">
+                    <p class="stay-promotion-eyebrow">Discover Twilight Hotel</p>
+                    <h2 class="stay-promotion-title" id="stay-promotion-title">
+                        A Stay Beyond Compare
+                    </h2>
+                    <p class="stay-promotion-description">
+                        Luxury, privacy and breathtaking views, thoughtfully brought together for an
+                        exceptional stay.
+                    </p>
+                    <a class="stay-promotion-link" href="../Experiences/experiences.html">
+                        Discover Our Experiences
+                        <span aria-hidden="true"> → </span>
+                    </a>
+                </div>
+            </section>
+            <!-- AMENITIES STRIP -->
+            <section
+                aria-label="Hotel amenities"
+                class="stay-amenities-section"
+                id="stay-amenities-section"
+            >
+                <ul class="stay-amenities-list">
+                    <li class="stay-amenity-item">
+                        <span aria-hidden="true" class="stay-amenity-icon">
+                            <svg
+                                fill="none"
+                                height="1em"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.6"
+                                viewbox="0 0 24 24"
+                                width="1em"
+                            >
+                                <path
+                                    d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z"
+                                ></path>
+                            </svg>
+                        </span>
+                        <span class="stay-amenity-label"> World-Class Comfort </span>
+                    </li>
+                    <li class="stay-amenity-item">
+                        <span aria-hidden="true" class="stay-amenity-icon">
+                            <svg
+                                fill="none"
+                                height="1em"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.6"
+                                viewbox="0 0 24 24"
+                                width="1em"
+                            >
+                                <path
+                                    d="M18 17H6C6 12.6 8.7 9 12 9C15.3 9 18 12.6 18 17ZM4 19H20M12 9V6M10 6H14"
+                                ></path>
+                            </svg>
+                        </span>
+                        <span class="stay-amenity-label"> Concierge </span>
+                    </li>
+                    <li class="stay-amenity-item">
+                        <span aria-hidden="true" class="stay-amenity-icon">
+                            <svg
+                                fill="none"
+                                height="1em"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.6"
+                                viewbox="0 0 24 24"
+                                width="1em"
+                            >
+                                <path
+                                    d="M12 20C12 20 5 15.2 5 9.5C5 6.8 7 5 9.3 5C10.8 5 11.6 5.8 12 6.6C12.4 5.8 13.2 5 14.7 5C17 5 19 6.8 19 9.5C19 15.2 12 20 12 20Z"
+                                ></path>
+                            </svg>
+                        </span>
+                        <span class="stay-amenity-label"> Wellness </span>
+                    </li>
+                    <li class="stay-amenity-item">
+                        <span aria-hidden="true" class="stay-amenity-icon">
+                            <svg
+                                fill="none"
+                                height="1em"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.6"
+                                viewbox="0 0 24 24"
+                                width="1em"
+                            >
+                                <path
+                                    d="M5 12.5C8.9 9 15.1 9 19 12.5M8.5 15.8C10.5 14 13.5 14 15.5 15.8M12 19H12.01"
+                                ></path>
+                            </svg>
+                        </span>
+                        <span class="stay-amenity-label"> Complimentary Wi-Fi </span>
+                    </li>
+                </ul>
+            </section>
+        </main>
+        <!-- FOOTER -->
+        <footer class="home-footer" id="home-footer">
+            <div class="home-footer-container">
+                <div class="home-footer-main">
+                    <div class="home-footer-brand">
+                        <a
+                            aria-label="Twilight Hotel home"
+                            class="home-logo home-footer-logo"
+                            href="../Home/home.html"
+                        >
+                            <span aria-hidden="true" class="home-logo-symbol"> T </span>
+                            <span class="home-logo-text">
+                                <span class="home-logo-name"> TWILIGHT </span>
+                                <span class="home-logo-subtitle"> HOTEL </span>
+                            </span>
+                        </a>
+                        <p class="home-footer-description">
+                            Where timeless elegance meets thoughtful hospitality, creating memorable
+                            stays for business and leisure.
+                        </p>
+                    </div>
+                    <div class="home-footer-links">
+                        <h2 class="home-footer-heading">Explore</h2>
+                        <a href="../Stay/stay.html"> Stay </a>
+                        <a href="../Dining/dining.html"> Dining </a>
+                        <a href="../Amenities/amenities.html"> Amenities </a>
+                        <a href="../Experiences/experiences.html"> Experiences </a>
+                        <a href="../Our%20Story/our-story.html"> Our Story </a>
+                    </div>
+                    <div class="home-footer-links">
+                        <h2 class="home-footer-heading">Get in Touch</h2>
+                        <a href="../Contacts/contact.html"> Contact Us </a>
+                        <a href="../Contacts/contact.html#contact-message-form">
+                            Make an Enquiry
+                        </a>
+                        <a href="../Contacts/contact.html#contact-location"> Find Us </a>
+                    </div>
+                    <div class="home-footer-links">
+                        <h2 class="home-footer-heading">Information</h2>
+                        <a href="../Contacts/contact.html"> Contact the Hotel </a>
+                        <a href="../Feedback/feedback.html"> Guest Feedback </a>
+                    </div>
+                </div>
+                <div class="home-footer-bottom">
+                    <p>
+                        ©
+                        <span class="home-current-year"> 2026 </span>
+                        Twilight Hotel. All rights reserved.
+                    </p>
+                    <p class="home-footer-tagline">MIDNIGHT ELEGANCE</p>
+                </div>
+            </div>
+        </footer>
+        <script defer="" src="stay.js"></script>
+        <script defer="" src="../Shared/navigation.js"></script>
+        <script defer="" src="../Shared/footer.js"></script>
+    </body>
+</html>

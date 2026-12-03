@@ -1,0 +1,383 @@
+/* Bar page styles. Keep page-specific layout here; shared header/footer styles are in ../Shared/. */
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+body.bar-page {
+    margin: 0;
+    background: var(--color-midnight-navy);
+    color: var(--color-warm-ivory);
+    font-family: var(--font-body);
+    line-height: 1.55;
+}
+.bar-page img {
+    display: block;
+    max-width: 100%;
+}
+.bar-page main a {
+    color: inherit;
+}
+.bar-hero {
+    position: relative;
+    min-height: clamp(500px, 43vw, 650px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+.bar-hero-image,
+.bar-hero-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.bar-hero-image {
+    object-fit: cover;
+    object-position: center 52%;
+}
+.bar-hero-shade {
+    background: linear-gradient(
+        90deg,
+        rgba(5, 11, 18, 0.88) 0%,
+        rgba(5, 11, 18, 0.64) 42%,
+        rgba(5, 11, 18, 0.12) 100%
+    );
+}
+.bar-hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(760px, 90%);
+    margin-left: clamp(24px, 8vw, 120px);
+    padding: 72px 0;
+}
+.bar-eyebrow {
+    margin: 0 0 12px;
+    color: var(--color-champagne-gold);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+}
+.bar-hero h1 {
+    max-width: 780px;
+    margin: 0;
+    font: 400 clamp(2.8rem, 5.8vw, 5.2rem)/1.04 var(--font-heading);
+}
+.bar-tagline {
+    margin: 12px 0 12px;
+    font: italic clamp(1.35rem, 2.5vw, 2rem)/1.25 var(--font-heading);
+}
+.bar-hero-intro {
+    max-width: 500px;
+    margin: 0 0 26px;
+    font-size: 1.12rem;
+}
+.bar-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border: 1px solid var(--color-champagne-gold);
+    border-radius: 3px;
+    background: var(--color-champagne-gold);
+    color: var(--color-midnight-navy) !important;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+.bar-button:hover {
+    background: #e6c58e;
+    transform: translateY(-1px);
+}
+.bar-intro-section {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 72px);
+    padding: clamp(42px, 5vw, 76px) clamp(22px, 6vw, 88px);
+    background: var(--color-warm-ivory);
+    color: var(--color-midnight-navy);
+}
+.bar-eyebrow-dark {
+    color: var(--color-antique-gold);
+}
+.bar-section-copy h2,
+.bar-feature-copy h2 {
+    margin: 0 0 12px;
+    font: 400 clamp(2rem, 3.2vw, 3rem)/1.12 var(--font-heading);
+}
+.bar-section-copy > p:not(.bar-eyebrow),
+.bar-feature-copy > p:not(.bar-eyebrow) {
+    max-width: 560px;
+}
+.bar-text-link {
+    display: inline-flex;
+    gap: 12px;
+    margin-top: 8px;
+    color: #4d3d22 !important;
+    font-weight: 700;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+.bar-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.bar-card {
+    min-width: 0;
+    background: var(--color-midnight-navy);
+    color: var(--color-warm-ivory);
+    box-shadow: 0 8px 22px rgba(11, 20, 32, 0.13);
+}
+.bar-card img {
+    width: 100%;
+    height: clamp(155px, 15vw, 235px);
+    object-fit: cover;
+}
+.bar-card-copy {
+    padding: 17px 18px 20px;
+}
+.bar-card h3 {
+    margin: 0 0 7px;
+    font: 500 1.28rem/1.2 var(--font-heading);
+    color: var(--color-champagne-gold);
+}
+.bar-card p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--color-warm-ivory);
+}
+.bar-highlights {
+    padding: 36px clamp(22px, 6vw, 88px) 46px;
+    background: var(--color-elevated-navy);
+}
+.bar-highlights-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 26px;
+}
+.bar-highlights-heading span {
+    width: min(18vw, 180px);
+    height: 1px;
+    background: var(--color-champagne-gold);
+}
+.bar-highlights-heading h2 {
+    margin: 0;
+    color: var(--color-champagne-gold);
+    text-align: center;
+    font: 500 clamp(1rem, 1.8vw, 1.45rem) var(--font-heading);
+    letter-spacing: 0.13em;
+}
+.bar-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.bar-benefit {
+    padding: 10px clamp(14px, 2.5vw, 36px);
+    text-align: center;
+    border-right: 1px solid var(--color-antique-gold);
+}
+.bar-benefit:last-child {
+    border-right: 0;
+}
+.bar-benefit > span {
+    color: var(--color-champagne-gold);
+    font-size: 2rem;
+}
+.bar-benefit h3 {
+    margin: 7px 0;
+    font: 500 1.25rem var(--font-heading);
+}
+.bar-benefit p {
+    margin: 0;
+    color: var(--color-muted-stone);
+}
+.bar-feature-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 320px;
+    background: var(--color-warm-ivory);
+    color: var(--color-midnight-navy);
+}
+.bar-feature-image {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+}
+.bar-feature-copy {
+    align-self: center;
+    padding: clamp(32px, 5vw, 70px);
+}
+.bar-feature-copy > p:not(.bar-eyebrow) {
+    margin-bottom: 24px;
+}
+.bar-button-dark {
+    background: var(--color-midnight-navy);
+    color: var(--color-warm-ivory) !important;
+    border-color: var(--color-midnight-navy);
+}
+.bar-button-dark:hover {
+    background: var(--color-elevated-navy);
+}
+@media (max-width: 1050px) {
+    .bar-intro-section {
+        grid-template-columns: 1fr;
+    }
+    .bar-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 780px) {
+    html {
+        scroll-padding-top: 72px;
+    }
+    .bar-hero {
+        min-height: 570px;
+        align-items: flex-end;
+    }
+    .bar-hero-image {
+        object-position: 58% center;
+    }
+    .bar-hero-shade {
+        background: linear-gradient(
+            0deg,
+            rgba(5, 11, 18, 0.93) 0%,
+            rgba(5, 11, 18, 0.64) 54%,
+            rgba(5, 11, 18, 0.12) 100%
+        );
+    }
+    .bar-hero-content {
+        width: auto;
+        margin: 0;
+        padding: 52px 24px 42px;
+    }
+    .bar-hero h1 {
+        font-size: clamp(2.8rem, 12vw, 4.4rem);
+    }
+    .bar-hero-intro {
+        font-size: 1.02rem;
+    }
+    .bar-intro-section {
+        padding: 42px 22px;
+        gap: 28px;
+    }
+    .bar-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .bar-card {
+        display: grid;
+        grid-template-columns: minmax(115px, 0.85fr) 1fr;
+    }
+    .bar-card img {
+        height: 100%;
+        min-height: 160px;
+    }
+    .bar-card-copy {
+        align-self: center;
+        padding: 16px;
+    }
+    .bar-highlights {
+        padding: 32px 20px;
+    }
+    .bar-highlights-heading {
+        gap: 10px;
+    }
+    .bar-highlights-heading span {
+        width: 28px;
+        flex-shrink: 0;
+    }
+    .bar-benefits {
+        grid-template-columns: 1fr;
+    }
+    .bar-benefit {
+        padding: 18px 8px;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-antique-gold);
+    }
+    .bar-benefit:last-child {
+        border-bottom: 0;
+    }
+    .bar-feature-section {
+        grid-template-columns: 1fr;
+    }
+    .bar-feature-image {
+        min-height: 230px;
+        max-height: 320px;
+    }
+    .bar-feature-copy {
+        padding: 34px 24px 42px;
+    }
+}
+@media (max-width: 420px) {
+    .bar-hero {
+        min-height: 540px;
+    }
+    .bar-hero-content {
+        padding: 44px 19px 34px;
+    }
+    .bar-card {
+        grid-template-columns: 1fr;
+    }
+    .bar-card img {
+        min-height: 190px;
+        max-height: 230px;
+    }
+    .bar-highlights-heading h2 {
+        font-size: 0.95rem;
+        letter-spacing: 0.08em;
+    }
+}
+
+/* =========================================================
+   VISUAL POLISH — PREMIUM RADII, SHADOWS & INTERACTIONS
+   Layout-specific shapes stay restrained; controls are more rounded.
+========================================================= */
+body.bar-page :is(button, .home-booking-button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]) {
+    border-radius: var(--radius-pill, 999px);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+body.bar-page :is(button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]):hover {
+    box-shadow: var(--shadow-gold-glow, 0 8px 24px rgba(216, 180, 119, 0.16));
+}
+body.bar-page :is(input, select, textarea) {
+    border-radius: var(--radius-sm, 8px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+body.bar-page :is(input, select, textarea):focus {
+    border-color: var(--color-champagne-gold, #d8b477);
+    box-shadow: 0 0 0 3px rgba(216, 180, 119, 0.12);
+    outline: none;
+}
+body.bar-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-detail-item"], [class*="-treatment-card"], [class*="-facility-card"], [class*="-room-card"], [class*="-feature-card"]) {
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.24));
+    transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+body.bar-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-treatment-card"], [class*="-facility-card"]):hover {
+    box-shadow: var(--shadow-card-hover, 0 18px 42px rgba(0, 0, 0, 0.34));
+}
+body.bar-page main :is([class*="-card"] img, [class*="-image"], [class*="-photo"], [class*="-gallery"] img) {
+    border-radius: var(--radius-md, 12px);
+}
+body.bar-page main :is([class*="-hero-image"], [class*="-feature-image"], [class*="-gallery-image"]) {
+    overflow: hidden;
+}
+body.bar-page main :is(a, button):focus-visible {
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    body.bar-page :is(button, [class*="-button"], [class*="-card"], [class*="-panel"], [class*="-tile"]) {
+        transition: none;
+    }
+}
+

@@ -1,0 +1,1306 @@
+/* Stay page styles. Keep page-specific layout here; shared header/footer styles are in ../Shared/. */
+/* =====================================================
+   TWILIGHT HOTEL — STAY PAGE
+   Visual identity: Midnight Elegance
+   File: stay.css
+   ===================================================== */
+/* =====================================================
+   1. DESIGN TOKENS AND RESET
+   ===================================================== */
+:root {
+    --stay-midnight: var(--color-midnight-navy);
+    --stay-navy: var(--color-elevated-navy);
+    --stay-navy-light: #192b3c;
+    --stay-champagne: var(--color-champagne-gold);
+    --stay-antique-gold: var(--color-antique-gold);
+    --stay-gold-hover: #e7c792;
+    --stay-ivory: var(--color-warm-ivory);
+    --stay-stone: var(--color-muted-stone);
+    --stay-muted: #d0c8bb;
+    --stay-border: rgba(216, 180, 119, 0.55);
+    --stay-border-soft: rgba(216, 180, 119, 0.25);
+    --stay-font-heading: "Playfair Display", Georgia, serif;
+    --stay-font-body: "Source Sans Pro", Arial, sans-serif;
+    --stay-container-width: 1320px;
+    --stay-space-xs: 8px;
+    --stay-space-sm: 16px;
+    --stay-space-md: 24px;
+    --stay-space-lg: 32px;
+    --stay-space-xl: 48px;
+    --stay-space-2xl: 64px;
+    --stay-space-3xl: 80px;
+    --stay-transition: 200ms ease;
+}
+/* Box sizing */
+.stay-page,
+.stay-page *,
+.stay-page *::before,
+.stay-page *::after {
+    box-sizing: border-box;
+}
+/* Base page */
+.stay-page {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--stay-midnight);
+    color: var(--stay-ivory);
+    font-family: var(--stay-font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+.stay-page img {
+    display: block;
+    max-width: 100%;
+}
+.stay-page a {
+    color: inherit;
+    text-decoration: none;
+}
+:where(.stay-page) :is(button, input, select) {
+    font: inherit;
+}
+.stay-page button,
+.stay-page select {
+    cursor: pointer;
+}
+:where(.stay-page) button {
+    color: inherit;
+}
+.stay-page ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.stay-page h1,
+.stay-page h2,
+.stay-page h3,
+.stay-page p {
+    margin-top: 0;
+}
+.stay-page h1,
+.stay-page h2,
+.stay-page h3 {
+    font-family: var(--stay-font-heading);
+    font-weight: 400;
+    line-height: 1.2;
+}
+.stay-page ::selection {
+    background-color: var(--stay-champagne);
+    color: var(--stay-midnight);
+}
+/* Keyboard accessibility */
+.stay-page a:focus-visible,
+.stay-page button:focus-visible,
+.stay-page input:focus-visible,
+.stay-page select:focus-visible {
+    outline: 2px solid var(--stay-champagne);
+    outline-offset: 4px;
+}
+/* =====================================================
+   2. HEADER AND NAVIGATION
+   ===================================================== */
+.stay-site-header {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    background-color: var(--stay-midnight);
+    border-bottom: 1px solid var(--stay-border-soft);
+}
+.stay-header-container {
+    width: min(100% - 64px, var(--stay-container-width));
+    min-height: 84px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+/* Brand */
+.stay-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+.stay-brand-monogram {
+    color: var(--stay-champagne);
+    font-family: var(--stay-font-heading);
+    font-size: 37px;
+    line-height: 1;
+    letter-spacing: -5px;
+    padding-right: 5px;
+}
+.stay-brand-name {
+    color: var(--stay-champagne);
+    font-family: var(--stay-font-heading);
+    font-size: 20px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+/* Desktop navigation */
+.stay-main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+.stay-navigation-list {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.stay-navigation-item {
+    display: flex;
+    align-items: center;
+}
+.stay-navigation-link {
+    position: relative;
+    display: inline-block;
+    padding: 12px 0;
+    color: var(--stay-ivory);
+    font-size: 15px;
+    transition: color var(--stay-transition);
+}
+.stay-navigation-link:hover {
+    color: var(--stay-champagne);
+}
+.stay-navigation-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+    left: 0;
+    height: 1px;
+    background-color: var(--stay-champagne);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--stay-transition);
+}
+.stay-navigation-link:hover::after,
+.stay-navigation-active::after {
+    transform: scaleX(1);
+}
+.stay-navigation-active {
+    color: var(--stay-champagne);
+}
+/* Header enquiry button */
+.stay-header-enquiry-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 112px;
+    min-height: 44px;
+    padding: 10px 22px;
+    background-color: var(--stay-champagne);
+    color: var(--stay-midnight);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border: 1px solid var(--stay-champagne);
+    transition:
+        background-color var(--stay-transition),
+        color var(--stay-transition);
+}
+.stay-header-enquiry-link:hover {
+    background-color: var(--stay-gold-hover);
+}
+/* Mobile menu button */
+.stay-menu-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 46px;
+    height: 46px;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+}
+.stay-menu-line {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: var(--stay-champagne);
+    transition:
+        transform var(--stay-transition),
+        opacity var(--stay-transition);
+}
+/* =====================================================
+   3. MAIN CONTENT
+   ===================================================== */
+.stay-main-content {
+    width: 100%;
+    overflow: clip;
+}
+/* =====================================================
+   4. HERO SECTION
+   ===================================================== */
+.stay-hero-section {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 420px;
+    height: clamp(340px, 34vw, 460px);
+    overflow: hidden;
+    background-color: var(--stay-navy);
+}
+/* Hero photograph */
+.stay-hero-background {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+}
+.stay-hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+}
+/* Hero readability overlay */
+.stay-hero-section::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 10, 16, 0.84) 0%,
+        rgba(5, 10, 16, 0.65) 35%,
+        rgba(5, 10, 16, 0.22) 70%,
+        rgba(5, 10, 16, 0.12) 100%
+    );
+    content: "";
+}
+/* Hero text */
+.stay-hero-content {
+    width: min(100% - 64px, var(--stay-container-width));
+    margin-inline: auto;
+    padding-block: 48px;
+}
+.stay-hero-eyebrow {
+    margin-bottom: 12px;
+    color: var(--stay-champagne);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.stay-hero-title {
+    max-width: 760px;
+    margin-bottom: 12px;
+    color: var(--stay-ivory);
+    font-size: clamp(56px, 5.2vw, 72px);
+    letter-spacing: -1.5px;
+}
+.stay-hero-description {
+    max-width: 430px;
+    margin-bottom: 28px;
+    color: var(--stay-ivory);
+    font-family: var(--stay-font-heading);
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.5;
+}
+/* Hero action */
+.stay-hero-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 24px;
+    background-color: var(--stay-champagne);
+    border: 1px solid var(--stay-champagne);
+    color: var(--stay-midnight);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    transition:
+        background-color var(--stay-transition),
+        gap var(--stay-transition);
+}
+.stay-hero-action:hover {
+    background-color: var(--stay-gold-hover);
+    gap: 18px;
+}
+/* =====================================================
+   5. AVAILABILITY PANEL
+   ===================================================== */
+.stay-availability-section {
+    position: relative;
+    z-index: 5;
+    width: min(100% - 64px, 1180px);
+    margin: -1px auto 0;
+    padding: 16px 0 0;
+}
+.stay-availability-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.9fr 1.2fr;
+    align-items: stretch;
+    min-height: 76px;
+    background-color: var(--stay-navy);
+    border: 1px solid var(--stay-border);
+}
+/* Individual booking fields */
+.stay-booking-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 72px;
+    padding: 12px 20px;
+    border-right: 1px solid var(--stay-border);
+}
+.stay-booking-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 3px;
+    color: var(--stay-ivory);
+    font-family: var(--stay-font-heading);
+    font-size: 16px;
+}
+.stay-booking-icon {
+    flex-shrink: 0;
+    color: var(--stay-champagne);
+    font-family: var(--stay-font-body);
+    font-size: 25px;
+    line-height: 1;
+}
+.stay-booking-text {
+    font-weight: 400;
+}
+/* Booking input controls */
+.stay-booking-input,
+.stay-booking-select {
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 0 37px;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--stay-ivory);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.stay-booking-input {
+    color-scheme: dark;
+}
+.stay-booking-select {
+    appearance: auto;
+}
+.stay-booking-input:focus,
+.stay-booking-select:focus {
+    outline: none;
+}
+.stay-booking-input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+}
+/* Availability button */
+.stay-availability-button {
+    align-self: center;
+    justify-self: stretch;
+    min-height: 46px;
+    margin: 10px;
+    padding: 12px 18px;
+    background-color: var(--stay-champagne);
+    border: 1px solid var(--stay-champagne);
+    color: var(--stay-midnight);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    transition: background-color var(--stay-transition);
+}
+.stay-availability-button:hover {
+    background-color: var(--stay-gold-hover);
+}
+.stay-availability-feedback {
+    margin: 12px 0 0;
+    color: var(--stay-champagne);
+    font-size: 14px;
+}
+/* =====================================================
+   6. ROOM COLLECTION
+   ===================================================== */
+.stay-room-collection {
+    width: min(100% - 64px, var(--stay-container-width));
+    margin-inline: auto;
+    padding-top: 24px;
+    padding-bottom: var(--stay-space-2xl);
+}
+/* Section heading */
+.stay-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+.stay-heading-decoration {
+    flex: 1;
+    max-width: 340px;
+    height: 1px;
+    background-color: var(--stay-antique-gold);
+}
+.stay-section-title {
+    margin-bottom: 0;
+    color: var(--stay-champagne);
+    font-size: clamp(32px, 3vw, 40px);
+    text-align: center;
+}
+/* Room grid */
+.stay-room-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+/* Individual room card */
+.stay-room-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: var(--stay-navy);
+    border: 1px solid var(--stay-border);
+    transition:
+        border-color var(--stay-transition),
+        background-color var(--stay-transition);
+}
+.stay-room-card:hover {
+    border-color: var(--stay-champagne);
+    background-color: var(--stay-navy-light);
+}
+/* Room images */
+.stay-room-image-link {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: var(--stay-navy-light);
+}
+.stay-room-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 350ms ease;
+}
+.stay-room-card:hover .stay-room-image {
+    transform: scale(1.035);
+}
+/* Room card content */
+.stay-room-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 18px;
+}
+.stay-room-title {
+    margin-bottom: 4px;
+    color: var(--stay-ivory);
+    font-size: 23px;
+}
+.stay-room-title-link {
+    transition: color var(--stay-transition);
+}
+.stay-room-title-link:hover {
+    color: var(--stay-champagne);
+}
+.stay-room-description {
+    margin-bottom: 14px;
+    color: var(--stay-muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+/* Gold decorative line */
+.stay-room-description::after {
+    display: block;
+    width: 34px;
+    height: 2px;
+    margin-top: 10px;
+    background-color: var(--stay-champagne);
+    content: "";
+}
+/* Room feature metadata */
+.stay-room-features {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: auto;
+    margin-bottom: 16px;
+}
+.stay-room-feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--stay-ivory);
+    font-size: 13px;
+    white-space: nowrap;
+}
+.stay-feature-icon {
+    color: var(--stay-champagne);
+    font-size: 18px;
+    line-height: 1;
+}
+/* Room details action */
+.stay-room-details-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    margin-top: auto;
+    padding: 8px 12px;
+    border: 1px solid var(--stay-antique-gold);
+    color: var(--stay-champagne);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition:
+        background-color var(--stay-transition),
+        color var(--stay-transition),
+        border-color var(--stay-transition);
+}
+.stay-room-details-link:hover {
+    background-color: var(--stay-champagne);
+    border-color: var(--stay-champagne);
+    color: var(--stay-midnight);
+}
+/* =====================================================
+   7. PROMOTIONAL SECTION
+   ===================================================== */
+.stay-promotion-section {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 200px;
+    padding-block: 36px;
+    overflow: hidden;
+    border-top: 1px solid var(--stay-border-soft);
+    border-bottom: 1px solid var(--stay-border-soft);
+    background-color: var(--stay-navy);
+}
+/* Promotional image */
+.stay-promotion-background {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+}
+.stay-promotion-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+}
+/* Promotional image overlay */
+.stay-promotion-section::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 10, 16, 0.91) 0%,
+        rgba(5, 10, 16, 0.76) 38%,
+        rgba(5, 10, 16, 0.35) 75%,
+        rgba(5, 10, 16, 0.25) 100%
+    );
+    content: "";
+}
+/* Promotional text */
+.stay-promotion-content {
+    width: min(100% - 64px, var(--stay-container-width));
+    margin-inline: auto;
+}
+.stay-promotion-eyebrow {
+    margin-bottom: 8px;
+    color: var(--stay-champagne);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.stay-promotion-title {
+    margin-bottom: 8px;
+    color: var(--stay-champagne);
+    font-size: clamp(30px, 3vw, 40px);
+}
+.stay-promotion-description {
+    max-width: 520px;
+    margin-bottom: 16px;
+    color: var(--stay-ivory);
+    font-family: var(--stay-font-heading);
+    font-size: 18px;
+    font-style: italic;
+}
+.stay-promotion-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    gap: 10px;
+    color: var(--stay-champagne);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition:
+        color var(--stay-transition),
+        gap var(--stay-transition);
+}
+.stay-promotion-link:hover {
+    color: var(--stay-gold-hover);
+    gap: 16px;
+}
+/* =====================================================
+   8. AMENITIES STRIP
+   ===================================================== */
+.stay-amenities-section {
+    width: 100%;
+    background-color: var(--stay-navy);
+    border-bottom: 1px solid var(--stay-border-soft);
+}
+.stay-amenities-list {
+    width: min(100% - 64px, var(--stay-container-width));
+    min-height: 72px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+}
+.stay-amenity-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px 12px;
+    border-right: 1px solid var(--stay-border-soft);
+}
+.stay-amenity-item:last-child {
+    border-right: 0;
+}
+.stay-amenity-icon {
+    flex-shrink: 0;
+    color: var(--stay-champagne);
+    font-size: 24px;
+    line-height: 1;
+}
+.stay-amenity-label {
+    color: var(--stay-champagne);
+    font-size: 13px;
+    text-align: center;
+}
+/* =====================================================
+   9. FOOTER
+   ===================================================== */
+.stay-site-footer {
+    padding: 44px 0 20px;
+    background-color: var(--stay-midnight);
+}
+.stay-footer-container {
+    width: min(100% - 64px, var(--stay-container-width));
+    margin-inline: auto;
+}
+/* Footer brand */
+.stay-footer-brand {
+    margin-bottom: 28px;
+    text-align: center;
+}
+.stay-footer-brand-link {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--stay-champagne);
+    font-family: var(--stay-font-heading);
+    font-size: 25px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.stay-footer-tagline {
+    margin-bottom: 0;
+    color: var(--stay-stone);
+    font-family: var(--stay-font-heading);
+    font-size: 16px;
+    font-style: italic;
+}
+/* Footer navigation */
+.stay-footer-navigation {
+    padding-block: 20px;
+    border-top: 1px solid var(--stay-border-soft);
+    border-bottom: 1px solid var(--stay-border-soft);
+}
+.stay-footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px 30px;
+}
+.stay-footer-link {
+    color: var(--stay-stone);
+    font-size: 14px;
+    transition: color var(--stay-transition);
+}
+.stay-footer-link:hover {
+    color: var(--stay-champagne);
+}
+/* Footer bottom row */
+.stay-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 20px;
+}
+.stay-footer-copyright {
+    margin-bottom: 0;
+    color: var(--stay-stone);
+    font-size: 13px;
+}
+.stay-footer-enquiry-link {
+    color: var(--stay-champagne);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.stay-footer-enquiry-link:hover {
+    color: var(--stay-gold-hover);
+}
+/* =====================================================
+   10. LARGE DESKTOP
+   ===================================================== */
+@media (min-width: 1440px) {
+    .stay-hero-section {
+        height: 460px;
+    }
+    .stay-room-collection {
+        padding-top: 30px;
+    }
+    .stay-room-information {
+        padding: 20px;
+    }
+}
+/* =====================================================
+   11. STANDARD DESKTOP AND SMALL LAPTOPS
+   ===================================================== */
+@media (max-width: 1279px) {
+    .stay-header-container {
+        width: calc(100% - 48px);
+        gap: 22px;
+    }
+    .stay-brand-link {
+        gap: 12px;
+    }
+    .stay-brand-monogram {
+        font-size: 33px;
+    }
+    .stay-brand-name {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+    .stay-main-navigation {
+        gap: 22px;
+    }
+    .stay-navigation-list {
+        gap: 16px;
+    }
+    .stay-navigation-link {
+        font-size: 14px;
+    }
+    .stay-header-enquiry-link {
+        min-width: 100px;
+        padding-inline: 16px;
+    }
+    .stay-hero-content,
+    .stay-promotion-content,
+    .stay-footer-container {
+        width: calc(100% - 64px);
+    }
+    .stay-availability-section {
+        width: calc(100% - 64px);
+    }
+    .stay-room-collection {
+        width: calc(100% - 64px);
+    }
+    .stay-room-grid {
+        gap: 18px;
+    }
+    .stay-room-information {
+        padding: 16px;
+    }
+    .stay-room-title {
+        font-size: 21px;
+    }
+    .stay-room-features {
+        gap: 8px 10px;
+    }
+    .stay-room-feature {
+        font-size: 12px;
+    }
+}
+/* =====================================================
+   12. TABLET NAVIGATION
+   ===================================================== */
+@media (max-width: 1023px) {
+    .stay-header-container {
+        min-height: 76px;
+    }
+    .stay-menu-toggle {
+        display: flex;
+        flex-shrink: 0;
+    }
+    .stay-main-navigation {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 24px;
+        background-color: var(--stay-midnight);
+        border-top: 1px solid var(--stay-border);
+        border-bottom: 1px solid var(--stay-border);
+        box-shadow: 0 14px 24px rgba(0, 0, 0, 0.3);
+    }
+    .stay-main-navigation.stay-navigation-open {
+        display: flex;
+    }
+    .stay-navigation-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+    .stay-navigation-item {
+        border-bottom: 1px solid var(--stay-border-soft);
+    }
+    .stay-navigation-link {
+        display: block;
+        width: 100%;
+        padding: 14px 4px;
+        font-size: 16px;
+    }
+    .stay-navigation-link::after {
+        right: auto;
+        bottom: 6px;
+        width: 38px;
+    }
+    .stay-header-enquiry-link {
+        align-self: flex-start;
+    }
+    .stay-room-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stay-room-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+    .stay-room-card:last-child:nth-child(odd) .stay-room-image-link {
+        aspect-ratio: 16 / 9;
+    }
+    .stay-availability-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stay-booking-field:nth-child(2) {
+        border-right: 0;
+    }
+    .stay-booking-field:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--stay-border);
+    }
+    .stay-availability-button {
+        min-height: 52px;
+    }
+}
+/* =====================================================
+   13. TABLET AND LARGE MOBILE
+   ===================================================== */
+@media (max-width: 767px) {
+    .stay-header-container {
+        width: calc(100% - 40px);
+        min-height: 72px;
+    }
+    .stay-brand-monogram {
+        font-size: 31px;
+    }
+    .stay-brand-name {
+        font-size: 16px;
+        letter-spacing: 0.8px;
+    }
+    .stay-main-navigation {
+        padding: 20px;
+    }
+    .stay-hero-section {
+        min-height: 360px;
+        height: clamp(360px, 90vw, 430px);
+    }
+    .stay-hero-image {
+        object-position: 60% center;
+    }
+    .stay-hero-section::after {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 10, 16, 0.82) 0%,
+            rgba(5, 10, 16, 0.58) 62%,
+            rgba(5, 10, 16, 0.32) 100%
+        );
+    }
+    .stay-hero-content {
+        width: calc(100% - 40px);
+        padding-block: 40px;
+    }
+    .stay-hero-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+    .stay-hero-title {
+        font-size: clamp(42px, 8vw, 58px);
+        letter-spacing: -0.8px;
+    }
+    .stay-hero-description {
+        max-width: 350px;
+        font-size: 18px;
+    }
+    .stay-hero-action {
+        min-height: 48px;
+        padding-inline: 18px;
+        font-size: 13px;
+    }
+    .stay-availability-section {
+        width: calc(100% - 40px);
+        padding-top: 16px;
+    }
+    .stay-availability-form {
+        grid-template-columns: 1fr;
+    }
+    .stay-booking-field {
+        min-height: 66px;
+        padding: 12px 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--stay-border);
+    }
+    .stay-booking-field:nth-child(2) {
+        border-right: 0;
+    }
+    .stay-booking-field:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--stay-border);
+    }
+    .stay-booking-label {
+        font-size: 15px;
+    }
+    .stay-booking-input,
+    .stay-booking-select {
+        padding-left: 36px;
+        font-size: 14px;
+    }
+    .stay-availability-button {
+        min-height: 50px;
+        margin: 12px;
+    }
+    .stay-room-collection {
+        width: calc(100% - 40px);
+        padding-top: 38px;
+        padding-bottom: 48px;
+    }
+    .stay-section-heading {
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+    .stay-section-title {
+        font-size: 30px;
+    }
+    .stay-heading-decoration {
+        max-width: 60px;
+    }
+    .stay-room-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .stay-room-card:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+    .stay-room-card:last-child:nth-child(odd) .stay-room-image-link {
+        aspect-ratio: 4 / 3;
+    }
+    .stay-room-image-link {
+        aspect-ratio: 5 / 3;
+    }
+    .stay-room-information {
+        padding: 18px;
+    }
+    .stay-room-title {
+        font-size: 23px;
+    }
+    .stay-room-description {
+        font-size: 15px;
+    }
+    .stay-room-features {
+        gap: 12px 18px;
+    }
+    .stay-room-feature {
+        font-size: 13px;
+    }
+    .stay-room-details-link {
+        min-height: 46px;
+    }
+    .stay-promotion-section {
+        min-height: 240px;
+        padding-block: 36px;
+    }
+    .stay-promotion-image {
+        object-position: 60% center;
+    }
+    .stay-promotion-section::after {
+        background: linear-gradient(90deg, rgba(5, 10, 16, 0.88), rgba(5, 10, 16, 0.58));
+    }
+    .stay-promotion-content {
+        width: calc(100% - 40px);
+    }
+    .stay-promotion-title {
+        font-size: 32px;
+    }
+    .stay-promotion-description {
+        font-size: 17px;
+    }
+    .stay-amenities-list {
+        width: calc(100% - 40px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stay-amenity-item {
+        min-height: 66px;
+        padding: 14px 8px;
+    }
+    .stay-amenity-item:nth-child(2) {
+        border-right: 0;
+    }
+    .stay-amenity-item:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--stay-border-soft);
+    }
+    .stay-amenity-icon {
+        font-size: 21px;
+    }
+    .stay-amenity-label {
+        font-size: 12px;
+    }
+    .stay-footer-container {
+        width: calc(100% - 40px);
+    }
+    .stay-footer-links {
+        gap: 14px 22px;
+    }
+    .stay-footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+/* =====================================================
+   14. COMPACT MOBILE
+   ===================================================== */
+@media (max-width: 479px) {
+    .stay-header-container {
+        width: calc(100% - 32px);
+        min-height: 68px;
+        gap: 10px;
+    }
+    .stay-brand-link {
+        gap: 10px;
+    }
+    .stay-brand-monogram {
+        font-size: 29px;
+    }
+    .stay-brand-name {
+        font-size: 14px;
+        letter-spacing: 0.6px;
+    }
+    .stay-menu-toggle {
+        width: 42px;
+        height: 42px;
+    }
+    .stay-hero-section {
+        min-height: 340px;
+        height: 380px;
+    }
+    .stay-hero-content {
+        width: calc(100% - 36px);
+    }
+    .stay-hero-eyebrow {
+        max-width: 260px;
+        font-size: 9px;
+        letter-spacing: 1.6px;
+    }
+    .stay-hero-title {
+        font-size: 43px;
+    }
+    .stay-hero-description {
+        max-width: 290px;
+        font-size: 17px;
+    }
+    .stay-availability-section {
+        width: calc(100% - 32px);
+    }
+    .stay-booking-field {
+        min-height: 62px;
+    }
+    .stay-availability-button {
+        font-size: 13px;
+    }
+    .stay-room-collection {
+        width: calc(100% - 32px);
+        padding-top: 32px;
+    }
+    .stay-section-heading {
+        gap: 9px;
+    }
+    .stay-section-title {
+        font-size: 26px;
+    }
+    .stay-heading-decoration {
+        max-width: 28px;
+    }
+    .stay-room-grid {
+        gap: 18px;
+    }
+    .stay-room-image-link {
+        aspect-ratio: 4 / 3;
+    }
+    .stay-room-information {
+        padding: 16px;
+    }
+    .stay-room-title {
+        font-size: 22px;
+    }
+    .stay-room-features {
+        gap: 10px 14px;
+    }
+    .stay-room-feature {
+        font-size: 12px;
+    }
+    .stay-promotion-content {
+        width: calc(100% - 32px);
+    }
+    .stay-promotion-title {
+        font-size: 29px;
+    }
+    .stay-promotion-description {
+        font-size: 16px;
+    }
+    .stay-amenities-list {
+        width: calc(100% - 24px);
+    }
+    .stay-amenity-item {
+        gap: 8px;
+    }
+    .stay-amenity-label {
+        font-size: 11px;
+    }
+    .stay-footer-container {
+        width: calc(100% - 32px);
+    }
+    .stay-footer-links {
+        gap: 12px 18px;
+    }
+}
+/* =====================================================
+   15. EXTRA-SMALL SCREENS
+   ===================================================== */
+@media (max-width: 359px) {
+    .stay-brand-name {
+        font-size: 12px;
+        letter-spacing: 0.3px;
+    }
+    .stay-brand-monogram {
+        font-size: 26px;
+    }
+    .stay-hero-title {
+        font-size: 38px;
+    }
+    .stay-section-title {
+        font-size: 23px;
+    }
+    .stay-room-features {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .stay-amenities-list {
+        grid-template-columns: 1fr;
+    }
+    .stay-amenity-item {
+        justify-content: flex-start;
+        padding-inline: 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--stay-border-soft);
+    }
+    .stay-amenity-item:last-child {
+        border-bottom: 0;
+    }
+}
+/* =====================================================
+   16. REDUCED MOTION ACCESSIBILITY
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .stay-page *,
+    .stay-page *::before,
+    .stay-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* =====================================================
+   END OF TWILIGHT HOTEL STAY STYLESHEET
+   ===================================================== */
+
+/* =========================================================
+   VISUAL POLISH — PREMIUM RADII, SHADOWS & INTERACTIONS
+   Layout-specific shapes stay restrained; controls are more rounded.
+========================================================= */
+body :is(button, .home-booking-button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]) {
+    border-radius: var(--radius-pill, 999px);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+body :is(button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]):hover {
+    box-shadow: var(--shadow-gold-glow, 0 8px 24px rgba(216, 180, 119, 0.16));
+}
+body :is(input, select, textarea) {
+    border-radius: var(--radius-sm, 8px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+body :is(input, select, textarea):focus {
+    border-color: var(--color-champagne-gold, #d8b477);
+    box-shadow: 0 0 0 3px rgba(216, 180, 119, 0.12);
+    outline: none;
+}
+body :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-detail-item"], [class*="-treatment-card"], [class*="-facility-card"], [class*="-room-card"], [class*="-feature-card"]) {
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.24));
+    transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+body :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-treatment-card"], [class*="-facility-card"]):hover {
+    box-shadow: var(--shadow-card-hover, 0 18px 42px rgba(0, 0, 0, 0.34));
+}
+body main :is([class*="-card"] img, [class*="-image"], [class*="-photo"], [class*="-gallery"] img) {
+    border-radius: var(--radius-md, 12px);
+}
+body main :is([class*="-hero-image"], [class*="-feature-image"], [class*="-gallery-image"]) {
+    overflow: hidden;
+}
+body main :is(a, button):focus-visible {
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    body :is(button, [class*="-button"], [class*="-card"], [class*="-panel"], [class*="-tile"]) {
+        transition: none;
+    }
+}
+

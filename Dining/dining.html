@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <meta
+            content="Discover the dining experiences at Twilight Hotel, from fine dining and signature cocktails to an elegant afternoon lounge."
+            name="description"
+        />
+        <meta content="#0B1420" name="theme-color" />
+        <title>Dining &amp; Culinary Experiences | Twilight Hotel</title>
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B1420'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23D8B477' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23D8B477'%3ET%3C/text%3E%3C/svg%3E"
+        />
+        <meta content="website" property="og:type" />
+        <meta content="Twilight Hotel" property="og:site_name" />
+        <meta content="Dining &amp; Culinary Experiences | Twilight Hotel" property="og:title" />
+        <meta
+            content="Discover the dining experiences at Twilight Hotel, from fine dining and signature cocktails to an elegant afternoon lounge."
+            property="og:description"
+        />
+        <meta content="summary_large_image" name="twitter:card" />
+        <!-- Dining page stylesheet -->
+        <link href="../Shared/design-tokens.css" rel="stylesheet" />
+        <link href="dining.css" rel="stylesheet" />
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="../Shared/navigation.css" rel="stylesheet" />
+        <link href="../Shared/footer.css" rel="stylesheet" />
+        <link rel="stylesheet" href="../assets/fonts/local-fonts.css">
+</head>
+    <body class="dining-page">
+        <a class="shared-skip-link" href="#main-content"> Skip to main content </a>
+        <!-- =========================
+         HEADER & NAVIGATION
+    ========================== -->
+        <header class="home-header shared-site-header" id="shared-site-header">
+            <div class="home-header-container shared-header-container">
+                <a aria-label="Twilight Hotel home" class="home-logo" href="../Home/home.html">
+                    <span aria-hidden="true" class="home-logo-symbol"> T </span>
+                    <span class="home-logo-text">
+                        <span class="home-logo-name"> TWILIGHT </span>
+                        <span class="home-logo-subtitle"> HOTEL </span>
+                    </span>
+                </a>
+                <button
+                    aria-controls="home-navigation"
+                    aria-expanded="false"
+                    aria-label="Open navigation menu"
+                    class="home-menu-toggle shared-menu-toggle"
+                    id="shared-menu-toggle"
+                    type="button"
+                >
+                    <span class="home-menu-line"> </span>
+                    <span class="home-menu-line"> </span>
+                    <span class="home-menu-line"> </span>
+                </button>
+                <nav
+                    aria-label="Main navigation"
+                    class="home-navigation shared-navigation"
+                    id="home-navigation"
+                >
+                    <a class="home-navigation-link" href="../Home/home.html"> Home </a>
+                    <a class="home-navigation-link" href="../Stay/stay.html"> Stay </a>
+                    <a
+                        aria-current="page"
+                        class="home-navigation-link home-navigation-active"
+                        href="../Dining/dining.html"
+                    >
+                        Dining
+                    </a>
+                    <a class="home-navigation-link" href="../Amenities/amenities.html">
+                        Amenities
+                    </a>
+                    <a class="home-navigation-link" href="../Experiences/experiences.html">
+                        Experiences
+                    </a>
+                    <a class="home-navigation-link" href="../Our%20Story/our-story.html">
+                        Our Story
+                    </a>
+                    <a class="home-navigation-link" href="../Contacts/contact.html"> Contact </a>
+                    <a
+                        class="home-booking-button home-navigation-booking"
+                        href="../Stay/stay.html#stay-availability-section"
+                    >
+                        Book Your Stay
+                    </a>
+                </nav>
+                <a
+                    class="home-booking-button home-desktop-booking"
+                    href="../Stay/stay.html#stay-availability-section"
+                >
+                    Book Your Stay
+                </a>
+            </div>
+        </header>
+        <!-- MAINTENANCE NOTE: Keep page content in this HTML file; shared header/footer markup and behaviour live in Shared/. -->
+        <main class="dining-main" id="main-content">
+            <!-- =========================
+             HERO SECTION
+        ========================== -->
+            <section aria-labelledby="dining-hero-heading" class="dining-hero">
+                <img
+                    alt="Elegant restaurant dining area with warm lighting and carefully arranged tables"
+                    class="dining-hero-image"
+                    decoding="async"
+                    fetchpriority="high"
+                    src="images/dining_restaurant-signature-dish_image-041.jpg"
+                />
+                <div class="dining-hero-overlay"></div>
+                <div class="dining-hero-content">
+                    <p class="dining-eyebrow">THE TWILIGHT CULINARY EXPERIENCE</p>
+                    <h1 class="dining-hero-heading" id="dining-hero-heading">Dining</h1>
+                    <p class="dining-hero-description">
+                        A culinary journey in the heart of the city.
+                    </p>
+                    <a class="dining-primary-button" href="#dining-experiences">
+                        Explore Our Dining
+                        <span aria-hidden="true"> → </span>
+                    </a>
+                </div>
+            </section>
+            <!-- =========================
+             DINING EXPERIENCES
+        ========================== -->
+            <section
+                aria-labelledby="dining-experiences-heading"
+                class="dining-experiences"
+                id="dining-experiences"
+            >
+                <div class="dining-section-heading">
+                    <p class="dining-eyebrow">DISCOVER OUR VENUES</p>
+                    <h2 id="dining-experiences-heading">Our Dining Experiences</h2>
+                    <p class="dining-section-introduction">
+                        From exceptional cuisine to carefully crafted cocktails, discover inviting
+                        spaces designed for memorable moments.
+                    </p>
+                </div>
+                <div class="dining-experience-grid">
+                    <!-- Restaurant Card -->
+                    <article class="dining-experience-card">
+                        <a
+                            aria-label="Discover The Zenith Restaurant"
+                            class="dining-experience-image-link"
+                            href="../dining-experience/dining-experience.html"
+                        >
+                            <img
+                                alt="Elegantly set table at The Zenith Restaurant"
+                                class="dining-experience-image"
+                                decoding="async"
+                                loading="lazy"
+                                src="images/dining_restaurant-food-detail_image-042.jpg"
+                            />
+                        </a>
+                        <div class="dining-experience-content">
+                            <p class="dining-card-eyebrow">FINE DINING</p>
+                            <h3 class="dining-experience-title">The Zenith Restaurant</h3>
+                            <p class="dining-experience-description">
+                                Exceptional cuisine, seasonal ingredients and thoughtful
+                                presentation in an elegant setting.
+                            </p>
+                            <a
+                                class="dining-text-link"
+                                href="../dining-experience/dining-experience.html"
+                            >
+                                Discover More
+                                <span aria-hidden="true"> → </span>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- Bar Card -->
+                    <article class="dining-experience-card">
+                        <a
+                            aria-label="Discover The Twilight Bar"
+                            class="dining-experience-image-link"
+                            href="../bar/bar.html"
+                        >
+                            <img
+                                alt="Sophisticated bar interior prepared for an evening of drinks"
+                                class="dining-experience-image"
+                                decoding="async"
+                                loading="lazy"
+                                src="images/dining_restaurant-interior-wide_image-043.jpg"
+                            />
+                        </a>
+                        <div class="dining-experience-content">
+                            <p class="dining-card-eyebrow">SIGNATURE DRINKS</p>
+                            <h3 class="dining-experience-title">The Twilight Bar</h3>
+                            <p class="dining-experience-description">
+                                Enjoy carefully crafted cocktails and an intimate atmosphere for
+                                relaxed evening conversations.
+                            </p>
+                            <a class="dining-text-link" href="../bar/bar.html">
+                                Discover More
+                                <span aria-hidden="true"> → </span>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- Lounge Card -->
+                    <article class="dining-experience-card">
+                        <a
+                            aria-label="Discover The Lounge"
+                            class="dining-experience-image-link"
+                            href="../lounge/lounge.html"
+                        >
+                            <img
+                                alt="Warmly lit seating area at The Lounge"
+                                class="dining-experience-image"
+                                decoding="async"
+                                loading="lazy"
+                                src="images/dining_fine-dining-table_image-044.jpg"
+                            />
+                        </a>
+                        <div class="dining-experience-content">
+                            <p class="dining-card-eyebrow">AFTERNOON INDULGENCE</p>
+                            <h3 class="dining-experience-title">The Lounge</h3>
+                            <p class="dining-experience-description">
+                                A graceful retreat for afternoon tea, light refreshments and
+                                unhurried conversations.
+                            </p>
+                            <a class="dining-text-link" href="../lounge/lounge.html">
+                                Discover More
+                                <span aria-hidden="true"> → </span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <!-- =========================
+             FEATURED DINING SECTION
+        ========================== -->
+            <section
+                aria-labelledby="dining-featured-heading"
+                class="dining-featured"
+                id="dining-featured"
+            >
+                <div class="dining-featured-content">
+                    <p class="dining-eyebrow">CRAFTED WITH PASSION</p>
+                    <h2 id="dining-featured-heading">A Taste of Excellence</h2>
+                    <p class="dining-featured-description">
+                        Our chefs combine exceptional ingredients, thoughtful presentation and
+                        attentive service to create memorable dining experiences. Every detail
+                        contributes to a culinary journey shaped by quality and care.
+                    </p>
+                    <a
+                        class="dining-primary-button"
+                        href="../Contacts/contact.html?enquiry=dining&amp;subject=Table%20Reservation#contact-message-form"
+                    >
+                        Reserve a Table
+                        <span aria-hidden="true"> → </span>
+                    </a>
+                </div>
+                <div class="dining-featured-image-container">
+                    <img
+                        alt="Beautifully presented fine-dining dish with elegant cutlery"
+                        class="dining-featured-image"
+                        decoding="async"
+                        loading="lazy"
+                        src="images/dining_restaurant-dining-detail_image-045.jpg"
+                    />
+                </div>
+            </section>
+            <!-- =========================
+             DINING HIGHLIGHTS
+        ========================== -->
+            <section
+                aria-label="Dining highlights"
+                class="dining-highlights"
+                id="dining-highlights"
+            >
+                <div class="dining-highlight-item">
+                    <span aria-hidden="true" class="dining-highlight-icon">
+                        <svg
+                            fill="none"
+                            height="1em"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.6"
+                            viewbox="0 0 24 24"
+                            width="1em"
+                        >
+                            <path
+                                d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z"
+                            ></path>
+                        </svg>
+                    </span>
+                    <h3 class="dining-highlight-title">Exceptional Cuisine</h3>
+                    <p class="dining-highlight-description">Thoughtfully prepared dishes.</p>
+                </div>
+                <div class="dining-highlight-item">
+                    <span aria-hidden="true" class="dining-highlight-icon">
+                        <svg
+                            fill="none"
+                            height="1em"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.6"
+                            viewbox="0 0 24 24"
+                            width="1em"
+                        >
+                            <path d="M6 4H18L12 12V20M8 20H16"></path>
+                        </svg>
+                    </span>
+                    <h3 class="dining-highlight-title">Signature Cocktails</h3>
+                    <p class="dining-highlight-description">Carefully crafted refreshments.</p>
+                </div>
+                <div class="dining-highlight-item">
+                    <span aria-hidden="true" class="dining-highlight-icon">
+                        <svg
+                            fill="none"
+                            height="1em"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.6"
+                            viewbox="0 0 24 24"
+                            width="1em"
+                        >
+                            <path
+                                d="M12 3V5M12 19V21M5 12H3M21 12H19M18.4 5.6L17 7M7 17L5.6 18.4M5.6 5.6L7 7M17 17L18.4 18.4"
+                            ></path>
+                            <circle cx="12" cy="12" r="4"></circle>
+                        </svg>
+                    </span>
+                    <h3 class="dining-highlight-title">Elegant Ambience</h3>
+                    <p class="dining-highlight-description">An atmosphere for every occasion.</p>
+                </div>
+                <div class="dining-highlight-item">
+                    <span aria-hidden="true" class="dining-highlight-icon">
+                        <svg
+                            fill="none"
+                            height="1em"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.6"
+                            viewbox="0 0 24 24"
+                            width="1em"
+                        >
+                            <path
+                                d="M12 4L14.5 9.5L20 10L16 14L17 20L12 17L7 20L8 14L4 10L9.5 9.5L12 4Z"
+                            ></path>
+                        </svg>
+                    </span>
+                    <h3 class="dining-highlight-title">Exclusive Experiences</h3>
+                    <p class="dining-highlight-description">Memorable moments around the table.</p>
+                </div>
+            </section>
+        </main>
+        <!-- =========================
+         FOOTER
+    ========================== -->
+        <footer class="home-footer" id="home-footer">
+            <div class="home-footer-container">
+                <div class="home-footer-main">
+                    <div class="home-footer-brand">
+                        <a
+                            aria-label="Twilight Hotel home"
+                            class="home-logo home-footer-logo"
+                            href="../Home/home.html"
+                        >
+                            <span aria-hidden="true" class="home-logo-symbol"> T </span>
+                            <span class="home-logo-text">
+                                <span class="home-logo-name"> TWILIGHT </span>
+                                <span class="home-logo-subtitle"> HOTEL </span>
+                            </span>
+                        </a>
+                        <p class="home-footer-description">
+                            Where timeless elegance meets thoughtful hospitality, creating memorable
+                            stays for business and leisure.
+                        </p>
+                    </div>
+                    <div class="home-footer-links">
+                        <h2 class="home-footer-heading">Explore</h2>
+                        <a href="../Stay/stay.html"> Stay </a>
+                        <a href="../Dining/dining.html"> Dining </a>
+                        <a href="../Amenities/amenities.html"> Amenities </a>
+                        <a href="../Experiences/experiences.html"> Experiences </a>
+                        <a href="../Our%20Story/our-story.html"> Our Story </a>
+                    </div>
+                    <div class="home-footer-links">
+                        <h2 class="home-footer-heading">Get in Touch</h2>
+                        <a href="../Contacts/contact.html"> Contact Us </a>
+                        <a href="../Contacts/contact.html#contact-message-form">
+                            Make an Enquiry
+                        </a>
+                        <a href="../Contacts/contact.html#contact-location"> Find Us </a>
+                    </div>
+                    <div class="home-footer-links">
+                        <h2 class="home-footer-heading">Information</h2>
+                        <a href="../Contacts/contact.html"> Contact the Hotel </a>
+                        <a href="../Feedback/feedback.html"> Guest Feedback </a>
+                    </div>
+                </div>
+                <div class="home-footer-bottom">
+                    <p>
+                        ©
+                        <span class="home-current-year"> 2026 </span>
+                        Twilight Hotel. All rights reserved.
+                    </p>
+                    <p class="home-footer-tagline">MIDNIGHT ELEGANCE</p>
+                </div>
+            </div>
+        </footer>
+        <!-- Dining page JavaScript -->
+        <script defer="" src="dining.js"></script>
+        <script defer="" src="../Shared/navigation.js"></script>
+        <script defer="" src="../Shared/footer.js"></script>
+    </body>
+</html>

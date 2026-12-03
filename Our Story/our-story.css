@@ -1,0 +1,1069 @@
+/* Our Story page styles. Keep page-specific layout here; shared header/footer styles are in ../Shared/. */
+/* =========================================================
+   TWILIGHT HOTEL — OUR STORY PAGE
+   Design: Midnight Elegance
+   File: our-story.css
+========================================================= */
+/* =========================================================
+   1. DESIGN TOKENS
+========================================================= */
+:root {
+    --our-story-midnight-navy: var(--color-midnight-navy);
+    --our-story-elevated-navy: var(--color-elevated-navy);
+    --our-story-champagne-gold: var(--color-champagne-gold);
+    --our-story-warm-ivory: var(--color-warm-ivory);
+    --our-story-muted-stone: var(--color-muted-stone);
+    --our-story-antique-gold: var(--color-antique-gold);
+    --our-story-heading-font: "Playfair Display", Georgia, serif;
+    --our-story-body-font: "Source Sans Pro", Arial, sans-serif;
+    --our-story-container-width: 1320px;
+    --our-story-side-padding: 48px;
+    --our-story-border: 1px solid var(--our-story-antique-gold);
+    --our-story-transition: 250ms ease;
+}
+/* =========================================================
+   2. RESET AND BASE STYLES
+========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+body.our-story-page {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--our-story-midnight-navy);
+    color: var(--our-story-warm-ivory);
+    font-family: var(--our-story-body-font);
+    font-size: 16px;
+    line-height: 1.6;
+}
+.our-story-page img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+.our-story-page a {
+    color: inherit;
+    text-decoration: none;
+}
+.our-story-page button {
+    font: inherit;
+}
+.our-story-page a:focus-visible,
+.our-story-page button:focus-visible {
+    outline: 2px solid var(--our-story-champagne-gold);
+    outline-offset: 4px;
+}
+.our-story-page h1,
+.our-story-page h2,
+.our-story-page h3,
+.our-story-page p {
+    margin-top: 0;
+}
+.our-story-page h1,
+.our-story-page h2,
+.our-story-page h3 {
+    font-family: var(--our-story-heading-font);
+    font-weight: 500;
+    line-height: 1.2;
+}
+.our-story-page section {
+    position: relative;
+}
+/* =========================================================
+   3. HEADER
+========================================================= */
+.our-story-header {
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+    background-color: var(--our-story-midnight-navy);
+    border-bottom: var(--our-story-border);
+}
+.our-story-header-container {
+    width: min(calc(100% - 80px), var(--our-story-container-width));
+    min-height: 78px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+/* Brand */
+.our-story-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.our-story-brand-monogram {
+    color: var(--our-story-champagne-gold);
+    font-family: var(--our-story-heading-font);
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.1em;
+}
+.our-story-brand-name {
+    display: flex;
+    flex-direction: column;
+    color: var(--our-story-champagne-gold);
+    font-family: var(--our-story-heading-font);
+    font-size: 15px;
+    letter-spacing: 0.11em;
+    line-height: 1.2;
+}
+/* =========================================================
+   4. DESKTOP NAVIGATION
+========================================================= */
+.our-story-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(14px, 1.7vw, 26px);
+}
+.our-story-navigation > a:not(.our-story-enquire-button) {
+    position: relative;
+    padding-block: 10px;
+    color: var(--our-story-warm-ivory);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color var(--our-story-transition);
+}
+.our-story-navigation > a:not(.our-story-enquire-button)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    left: 0;
+    height: 1px;
+    width: 0;
+    background-color: var(--our-story-champagne-gold);
+    transition: width var(--our-story-transition);
+}
+.our-story-navigation > a:not(.our-story-enquire-button):hover,
+.our-story-navigation > .our-story-navigation-active {
+    color: var(--our-story-champagne-gold);
+}
+.our-story-navigation > a:not(.our-story-enquire-button):hover::after,
+.our-story-navigation > .our-story-navigation-active::after {
+    width: 100%;
+}
+/* Enquire button */
+.our-story-enquire-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    min-height: 44px;
+    padding: 10px 20px;
+    background-color: var(--our-story-champagne-gold);
+    color: var(--our-story-midnight-navy) !important;
+    font-size: 14px;
+    font-weight: 700;
+    transition:
+        background-color var(--our-story-transition),
+        transform var(--our-story-transition);
+}
+.our-story-enquire-button:hover {
+    background-color: var(--our-story-warm-ivory);
+    transform: translateY(-2px);
+}
+/* Hidden on desktop */
+.our-story-menu-toggle {
+    display: none;
+}
+/* =========================================================
+   5. SHARED EYEBROW LABELS
+========================================================= */
+.our-story-eyebrow {
+    margin-bottom: 10px;
+    color: var(--our-story-champagne-gold);
+    font-family: var(--our-story-body-font);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+/* =========================================================
+   6. HERO SECTION
+========================================================= */
+.our-story-hero {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--our-story-elevated-navy);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5, 11, 18, 0.91) 0%,
+            rgba(5, 11, 18, 0.72) 38%,
+            rgba(5, 11, 18, 0.27) 72%,
+            rgba(5, 11, 18, 0.12) 100%
+        ),
+        url("images/our-story_guest-room-detail_image-002.jpg");
+    background-position:
+        center,
+        center 53%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.our-story-hero-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(11, 20, 32, 0.2), transparent 45%);
+}
+.our-story-hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(calc(100% - 130px), var(--our-story-container-width));
+    margin-inline: auto;
+    padding-block: 42px;
+}
+.our-story-hero .our-story-eyebrow {
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+.our-story-hero h1 {
+    margin-bottom: 10px;
+    color: var(--our-story-warm-ivory);
+    font-size: clamp(54px, 5vw, 68px);
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+}
+.our-story-hero-description {
+    max-width: 520px;
+    margin-bottom: 20px;
+    color: var(--our-story-warm-ivory);
+    font-size: 17px;
+    line-height: 1.55;
+}
+/* =========================================================
+   7. SHARED PRIMARY BUTTON
+========================================================= */
+.our-story-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 11px 22px;
+    background-color: var(--our-story-champagne-gold);
+    color: var(--our-story-midnight-navy) !important;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    transition:
+        background-color var(--our-story-transition),
+        transform var(--our-story-transition);
+}
+.our-story-button:hover {
+    background-color: var(--our-story-warm-ivory);
+    transform: translateY(-2px);
+}
+.our-story-button span {
+    font-size: 19px;
+    line-height: 1;
+}
+/* =========================================================
+   8. HERITAGE SECTION
+========================================================= */
+.our-story-heritage {
+    width: min(calc(100% - 96px), var(--our-story-container-width));
+    min-height: 220px;
+    margin-inline: auto;
+    padding-block: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    border-bottom: var(--our-story-border);
+}
+/* Heritage image */
+.our-story-heritage-image {
+    min-width: 0;
+    height: 174px;
+    overflow: hidden;
+    border: 1px solid rgba(117, 99, 68, 0.7);
+    background-color: var(--our-story-elevated-navy);
+}
+.our-story-heritage-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    filter: sepia(20%) brightness(0.88);
+    transition: transform 600ms ease;
+}
+.our-story-heritage-image:hover img {
+    transform: scale(1.035);
+}
+/* Heritage text */
+.our-story-heritage-content {
+    min-width: 0;
+    padding-block: 8px;
+}
+.our-story-heritage-content .our-story-eyebrow {
+    margin-bottom: 7px;
+}
+.our-story-heritage-content h2 {
+    margin-bottom: 12px;
+    color: var(--our-story-champagne-gold);
+    font-size: clamp(30px, 3vw, 39px);
+    letter-spacing: -0.02em;
+}
+.our-story-heritage-content > p:not(.our-story-eyebrow) {
+    margin-bottom: 10px;
+    color: var(--our-story-muted-stone);
+    font-size: 15px;
+    line-height: 1.6;
+}
+.our-story-heritage-content > p:last-child {
+    margin-bottom: 0;
+}
+/* =========================================================
+   9. JOURNEY SECTION
+========================================================= */
+.our-story-journey {
+    width: min(calc(100% - 96px), var(--our-story-container-width));
+    min-height: 210px;
+    margin-inline: auto;
+    padding-block: 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    border-bottom: var(--our-story-border);
+}
+/* Journey text */
+.our-story-journey-content {
+    min-width: 0;
+}
+.our-story-journey-content .our-story-eyebrow {
+    margin-bottom: 7px;
+}
+.our-story-journey-content h2 {
+    margin-bottom: 10px;
+    color: var(--our-story-champagne-gold);
+    font-size: clamp(29px, 3vw, 38px);
+    letter-spacing: -0.02em;
+}
+.our-story-journey-content > p:not(.our-story-eyebrow) {
+    margin-bottom: 14px;
+    color: var(--our-story-muted-stone);
+    font-size: 15px;
+    line-height: 1.6;
+}
+.our-story-journey-content .our-story-button {
+    min-height: 42px;
+    padding: 9px 17px;
+}
+/* Journey image */
+.our-story-journey-image {
+    min-width: 0;
+    height: 185px;
+    overflow: hidden;
+    border: 1px solid rgba(117, 99, 68, 0.7);
+    background-color: var(--our-story-elevated-navy);
+}
+.our-story-journey-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    transition: transform 600ms ease;
+}
+.our-story-journey-image:hover img {
+    transform: scale(1.035);
+}
+/* =========================================================
+   10. VALUES SECTION
+========================================================= */
+.our-story-values {
+    padding: 22px 48px 25px;
+    background-color: var(--our-story-elevated-navy);
+    border-bottom: var(--our-story-border);
+}
+.our-story-values-heading {
+    max-width: 680px;
+    margin: 0 auto 22px;
+    text-align: center;
+}
+.our-story-values-heading .our-story-eyebrow {
+    margin-bottom: 4px;
+}
+.our-story-values-heading h2 {
+    margin-bottom: 6px;
+    color: var(--our-story-champagne-gold);
+    font-size: clamp(29px, 3vw, 38px);
+}
+.our-story-values-heading > p:last-child {
+    margin-bottom: 0;
+    color: var(--our-story-muted-stone);
+    font-size: 14px;
+    line-height: 1.5;
+}
+/* Four value columns */
+.our-story-values-grid {
+    width: min(100%, var(--our-story-container-width));
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.our-story-value {
+    min-width: 0;
+    padding: 8px 24px 10px;
+    text-align: center;
+}
+.our-story-value + .our-story-value {
+    border-left: 1px solid rgba(117, 99, 68, 0.65);
+}
+.our-story-value-icon {
+    min-height: 36px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--our-story-champagne-gold);
+    font-size: 30px;
+    line-height: 1.2;
+}
+.our-story-value h3 {
+    margin-bottom: 6px;
+    color: var(--our-story-warm-ivory);
+    font-size: 17px;
+    line-height: 1.35;
+}
+.our-story-value p {
+    max-width: 230px;
+    margin: 0 auto;
+    color: var(--our-story-muted-stone);
+    font-size: 13px;
+    line-height: 1.5;
+}
+/* =========================================================
+   11. FOOTER
+========================================================= */
+.our-story-footer {
+    background-color: var(--our-story-midnight-navy);
+}
+.our-story-footer-container {
+    width: min(calc(100% - 80px), var(--our-story-container-width));
+    min-height: 80px;
+    margin-inline: auto;
+    padding-block: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+}
+/* Footer brand */
+.our-story-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+.our-story-footer-monogram {
+    color: var(--our-story-champagne-gold);
+    font-family: var(--our-story-heading-font);
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.1em;
+}
+.our-story-footer-brand-name {
+    display: flex;
+    flex-direction: column;
+    color: var(--our-story-champagne-gold);
+    font-family: var(--our-story-heading-font);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    line-height: 1.25;
+}
+/* Footer links */
+.our-story-footer-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.our-story-footer-navigation a {
+    color: var(--our-story-muted-stone);
+    font-size: 12px;
+    transition: color var(--our-story-transition);
+}
+.our-story-footer-navigation a:hover,
+.our-story-footer-navigation a[aria-current="page"] {
+    color: var(--our-story-champagne-gold);
+}
+/* Footer contact */
+.our-story-footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    color: var(--our-story-champagne-gold);
+    font-size: 12px;
+    line-height: 1.65;
+}
+.our-story-footer-contact a:hover {
+    color: var(--our-story-warm-ivory);
+}
+/* Footer social links */
+.our-story-footer-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.our-story-footer-social a {
+    color: var(--our-story-champagne-gold);
+    font-size: 11px;
+    transition: color var(--our-story-transition);
+}
+.our-story-footer-social a:hover {
+    color: var(--our-story-warm-ivory);
+}
+/* Copyright */
+.our-story-copyright {
+    padding: 7px 20px 10px;
+    border-top: 1px solid rgba(117, 99, 68, 0.35);
+    text-align: center;
+}
+.our-story-copyright p {
+    margin: 0;
+    color: var(--our-story-muted-stone);
+    font-size: 11px;
+}
+/* =========================================================
+   12. LARGE DESKTOP
+========================================================= */
+@media (min-width: 1440px) {
+    .our-story-hero {
+        min-height: 305px;
+    }
+    .our-story-heritage {
+        min-height: 225px;
+    }
+    .our-story-journey {
+        min-height: 210px;
+    }
+}
+/* =========================================================
+   13. COMPACT DESKTOP
+========================================================= */
+@media (max-width: 1279px) {
+    .our-story-header-container {
+        width: calc(100% - 48px);
+        gap: 18px;
+    }
+    .our-story-brand {
+        gap: 8px;
+    }
+    .our-story-brand-monogram {
+        font-size: 36px;
+    }
+    .our-story-brand-name {
+        font-size: 13px;
+    }
+    .our-story-navigation {
+        gap: 13px;
+    }
+    .our-story-navigation > a:not(.our-story-enquire-button) {
+        font-size: 13px;
+    }
+    .our-story-hero-content {
+        width: calc(100% - 96px);
+    }
+    .our-story-heritage,
+    .our-story-journey {
+        width: calc(100% - 80px);
+        gap: 35px;
+    }
+    .our-story-heritage-content > p:not(.our-story-eyebrow),
+    .our-story-journey-content > p:not(.our-story-eyebrow) {
+        font-size: 14px;
+    }
+    .our-story-value {
+        padding-inline: 16px;
+    }
+    .our-story-footer-container {
+        width: calc(100% - 48px);
+        gap: 16px;
+    }
+    .our-story-footer-navigation {
+        gap: 9px;
+    }
+    .our-story-footer-navigation a {
+        font-size: 11px;
+    }
+    .our-story-footer-social {
+        gap: 7px;
+    }
+}
+/* =========================================================
+   14. TABLET AND SMALL LAPTOP
+========================================================= */
+@media (max-width: 1023px) {
+    .our-story-header-container {
+        min-height: 74px;
+    }
+    /* Hamburger button */
+    .our-story-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        padding: 10px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--our-story-champagne-gold);
+        cursor: pointer;
+    }
+    .our-story-menu-icon {
+        width: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .our-story-menu-icon span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: var(--our-story-champagne-gold);
+        transition:
+            transform var(--our-story-transition),
+            opacity var(--our-story-transition);
+    }
+    .our-story-menu-toggle[aria-expanded="true"] .our-story-menu-icon span:first-child {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .our-story-menu-toggle[aria-expanded="true"] .our-story-menu-icon span:nth-child(2) {
+        opacity: 0;
+    }
+    .our-story-menu-toggle[aria-expanded="true"] .our-story-menu-icon span:last-child {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    /* Dropdown navigation */
+    .our-story-navigation {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 0;
+        padding: 0 24px;
+        overflow: hidden;
+        visibility: hidden;
+        opacity: 0;
+        background-color: var(--our-story-midnight-navy);
+        border-bottom: 1px solid transparent;
+        transition:
+            max-height 350ms ease,
+            padding 250ms ease,
+            opacity 250ms ease,
+            visibility 250ms ease,
+            border-color 250ms ease;
+    }
+    .our-story-navigation.our-story-navigation-open {
+        max-height: 600px;
+        padding-block: 12px 20px;
+        visibility: visible;
+        opacity: 1;
+        border-bottom-color: var(--our-story-antique-gold);
+    }
+    .our-story-navigation > a:not(.our-story-enquire-button) {
+        padding-block: 12px;
+        border-bottom: 1px solid rgba(117, 99, 68, 0.3);
+    }
+    .our-story-navigation > a:not(.our-story-enquire-button)::after {
+        display: none;
+    }
+    .our-story-enquire-button {
+        align-self: flex-start;
+        margin-top: 14px;
+    }
+    /* Story sections */
+    .our-story-hero {
+        min-height: 290px;
+    }
+    .our-story-hero-content {
+        width: calc(100% - 80px);
+    }
+    .our-story-hero h1 {
+        font-size: 56px;
+    }
+    .our-story-heritage,
+    .our-story-journey {
+        width: calc(100% - 64px);
+        gap: 28px;
+    }
+    .our-story-heritage {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    }
+    .our-story-journey {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+    .our-story-heritage-image {
+        height: 165px;
+    }
+    .our-story-journey-image {
+        height: 175px;
+    }
+    .our-story-heritage-content h2,
+    .our-story-journey-content h2 {
+        font-size: 30px;
+    }
+    .our-story-values {
+        padding-inline: 28px;
+    }
+    .our-story-value {
+        padding-inline: 12px;
+    }
+    .our-story-value h3 {
+        font-size: 15px;
+    }
+    .our-story-footer-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .our-story-footer-navigation {
+        justify-content: flex-end;
+    }
+    .our-story-footer-contact {
+        align-items: flex-start;
+    }
+    .our-story-footer-social {
+        justify-content: flex-end;
+    }
+}
+/* =========================================================
+   15. MOBILE
+========================================================= */
+@media (max-width: 767px) {
+    html {
+        scroll-padding-top: 76px;
+    }
+    .our-story-header-container {
+        width: calc(100% - 40px);
+        min-height: 72px;
+    }
+    .our-story-brand-monogram {
+        font-size: 34px;
+    }
+    .our-story-brand-name {
+        font-size: 12px;
+    }
+    .our-story-navigation {
+        padding-inline: 20px;
+    }
+    /* Hero */
+    .our-story-hero {
+        min-height: 310px;
+        align-items: flex-end;
+        background-image:
+            linear-gradient(
+                0deg,
+                rgba(5, 11, 18, 0.96) 0%,
+                rgba(5, 11, 18, 0.76) 45%,
+                rgba(5, 11, 18, 0.24) 100%
+            ),
+            url("images/our-story_guest-room-detail_image-002.jpg");
+        background-position: center, center;
+    }
+    .our-story-hero-content {
+        width: 100%;
+        padding: 38px 24px 27px;
+    }
+    .our-story-hero .our-story-eyebrow {
+        font-size: 11px;
+    }
+    .our-story-hero h1 {
+        margin-bottom: 10px;
+        font-size: clamp(38px, 10vw, 44px);
+    }
+    .our-story-hero-description {
+        max-width: 410px;
+        margin-bottom: 17px;
+        font-size: 15px;
+        line-height: 1.55;
+    }
+    .our-story-button {
+        min-height: 46px;
+        padding: 11px 16px;
+        gap: 9px;
+        font-size: 13px;
+    }
+    /* Heritage */
+    .our-story-heritage {
+        width: 100%;
+        min-height: auto;
+        padding: 25px 22px 28px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 19px;
+    }
+    .our-story-heritage-image {
+        width: 100%;
+        height: 125px;
+    }
+    .our-story-heritage-content {
+        padding: 0;
+    }
+    .our-story-heritage-content .our-story-eyebrow,
+    .our-story-journey-content .our-story-eyebrow {
+        margin-bottom: 5px;
+        font-size: 11px;
+    }
+    .our-story-heritage-content h2,
+    .our-story-journey-content h2 {
+        margin-bottom: 10px;
+        font-size: clamp(27px, 7vw, 31px);
+    }
+    .our-story-heritage-content > p:not(.our-story-eyebrow) {
+        margin-bottom: 10px;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+    /* Journey */
+    .our-story-journey {
+        width: 100%;
+        min-height: auto;
+        padding: 25px 22px 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 19px;
+    }
+    .our-story-journey-content {
+        order: 1;
+    }
+    .our-story-journey-image {
+        order: 2;
+        width: 100%;
+        height: 125px;
+    }
+    .our-story-journey-content > p:not(.our-story-eyebrow) {
+        margin-bottom: 14px;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+    /* Values */
+    .our-story-values {
+        padding: 26px 20px 28px;
+    }
+    .our-story-values-heading {
+        margin-bottom: 18px;
+    }
+    .our-story-values-heading .our-story-eyebrow {
+        font-size: 11px;
+    }
+    .our-story-values-heading h2 {
+        margin-bottom: 7px;
+        font-size: 29px;
+    }
+    .our-story-values-heading > p:last-child {
+        font-size: 13px;
+    }
+    .our-story-values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 18px;
+    }
+    .our-story-value {
+        padding: 10px 9px 12px;
+    }
+    .our-story-value + .our-story-value {
+        border-left: none;
+    }
+    .our-story-value:nth-child(even) {
+        border-left: 1px solid rgba(117, 99, 68, 0.65);
+    }
+    .our-story-value-icon {
+        min-height: 30px;
+        margin-bottom: 6px;
+        font-size: 25px;
+    }
+    .our-story-value h3 {
+        margin-bottom: 5px;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+    .our-story-value p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+    /* Footer */
+    .our-story-footer-container {
+        width: 100%;
+        padding: 24px 22px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 19px;
+    }
+    .our-story-footer-monogram {
+        font-size: 35px;
+    }
+    .our-story-footer-brand-name {
+        font-size: 12px;
+    }
+    .our-story-footer-navigation {
+        justify-content: flex-start;
+        gap: 10px 16px;
+    }
+    .our-story-footer-navigation a {
+        font-size: 12px;
+    }
+    .our-story-footer-contact {
+        align-items: flex-start;
+        font-size: 13px;
+    }
+    .our-story-footer-social {
+        justify-content: flex-start;
+        gap: 13px;
+    }
+    .our-story-footer-social a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        min-height: 36px;
+        padding: 5px;
+        border: 1px solid var(--our-story-antique-gold);
+        font-size: 11px;
+    }
+    .our-story-copyright {
+        padding: 11px 16px 13px;
+    }
+    .our-story-copyright p {
+        font-size: 10px;
+    }
+}
+/* =========================================================
+   16. SMALL MOBILE
+========================================================= */
+@media (max-width: 380px) {
+    .our-story-header-container {
+        width: calc(100% - 28px);
+    }
+    .our-story-brand {
+        gap: 7px;
+    }
+    .our-story-brand-monogram {
+        font-size: 30px;
+    }
+    .our-story-brand-name {
+        font-size: 11px;
+    }
+    .our-story-menu-toggle {
+        width: 44px;
+        height: 44px;
+    }
+    .our-story-hero-content {
+        padding-inline: 20px;
+    }
+    .our-story-hero {
+        min-height: 295px;
+    }
+    .our-story-hero h1 {
+        font-size: 38px;
+    }
+    .our-story-hero-description {
+        font-size: 14px;
+    }
+    .our-story-heritage,
+    .our-story-journey {
+        padding-inline: 18px;
+    }
+    .our-story-heritage-image,
+    .our-story-journey-image {
+        height: 115px;
+    }
+    .our-story-values {
+        padding-inline: 14px;
+    }
+    .our-story-value {
+        padding-inline: 7px;
+    }
+    .our-story-value h3 {
+        font-size: 13px;
+    }
+    .our-story-value p {
+        font-size: 11px;
+    }
+    .our-story-footer-container {
+        padding-inline: 18px;
+    }
+}
+/* =========================================================
+   17. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    .our-story-page *,
+    .our-story-page *::before,
+    .our-story-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================================
+   VISUAL POLISH — PREMIUM RADII, SHADOWS & INTERACTIONS
+   Layout-specific shapes stay restrained; controls are more rounded.
+========================================================= */
+body.our-story-page :is(button, .home-booking-button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]) {
+    border-radius: var(--radius-pill, 999px);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+body.our-story-page :is(button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]):hover {
+    box-shadow: var(--shadow-gold-glow, 0 8px 24px rgba(216, 180, 119, 0.16));
+}
+body.our-story-page :is(input, select, textarea) {
+    border-radius: var(--radius-sm, 8px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+body.our-story-page :is(input, select, textarea):focus {
+    border-color: var(--color-champagne-gold, #d8b477);
+    box-shadow: 0 0 0 3px rgba(216, 180, 119, 0.12);
+    outline: none;
+}
+body.our-story-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-detail-item"], [class*="-treatment-card"], [class*="-facility-card"], [class*="-room-card"], [class*="-feature-card"]) {
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.24));
+    transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+body.our-story-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-treatment-card"], [class*="-facility-card"]):hover {
+    box-shadow: var(--shadow-card-hover, 0 18px 42px rgba(0, 0, 0, 0.34));
+}
+body.our-story-page main :is([class*="-card"] img, [class*="-image"], [class*="-photo"], [class*="-gallery"] img) {
+    border-radius: var(--radius-md, 12px);
+}
+body.our-story-page main :is([class*="-hero-image"], [class*="-feature-image"], [class*="-gallery-image"]) {
+    overflow: hidden;
+}
+body.our-story-page main :is(a, button):focus-visible {
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    body.our-story-page :is(button, [class*="-button"], [class*="-card"], [class*="-panel"], [class*="-tile"]) {
+        transition: none;
+    }
+}
+

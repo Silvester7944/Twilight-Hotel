@@ -1,0 +1,9 @@
+Twilight Hotel rebuild report
+{
+  "html_pages": 15,
+  "css_files": 18,
+  "js_files": 17,
+  "shared_nav_css_breakpoint_1023": true
+}
+
+This report confirms structural checks only; visual browser testing is still recommended.

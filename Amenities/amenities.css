@@ -1,0 +1,1113 @@
+/* Amenities page styles. Keep page-specific layout here; shared header/footer styles are in ../Shared/. */
+/* =========================================================
+   TWILIGHT HOTEL — AMENITIES PAGE
+   Design: Midnight Elegance
+   File: amenities.css
+========================================================= */
+/* =========================================================
+   1. DESIGN TOKENS
+========================================================= */
+:root {
+    --amenities-midnight-navy: var(--color-midnight-navy);
+    --amenities-elevated-navy: var(--color-elevated-navy);
+    --amenities-champagne-gold: var(--color-champagne-gold);
+    --amenities-warm-ivory: var(--color-warm-ivory);
+    --amenities-muted-stone: var(--color-muted-stone);
+    --amenities-antique-gold: var(--color-antique-gold);
+    --amenities-font-heading: "Playfair Display", Georgia, serif;
+    --amenities-font-body: "Source Sans Pro", Arial, sans-serif;
+    --amenities-container-width: 1320px;
+    --amenities-space-xs: 0.5rem;
+    --amenities-space-sm: 1rem;
+    --amenities-space-md: 1.5rem;
+    --amenities-space-lg: 2rem;
+    --amenities-space-xl: 3rem;
+    --amenities-space-2xl: 4rem;
+    --amenities-border: 1px solid var(--amenities-antique-gold);
+    --amenities-transition: 250ms ease;
+}
+/* =========================================================
+   2. RESET AND BASE STYLES
+========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+body.amenities-page {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--amenities-midnight-navy);
+    color: var(--amenities-warm-ivory);
+    font-family: var(--amenities-font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+.amenities-page img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+.amenities-page a {
+    color: inherit;
+    text-decoration: none;
+}
+.amenities-page button {
+    font: inherit;
+}
+.amenities-page button,
+.amenities-page a {
+    -webkit-tap-highlight-color: transparent;
+}
+.amenities-page button:focus-visible,
+.amenities-page a:focus-visible {
+    outline: 2px solid var(--amenities-champagne-gold);
+    outline-offset: 4px;
+}
+.amenities-page h1,
+.amenities-page h2,
+.amenities-page h3,
+.amenities-page p {
+    margin-top: 0;
+}
+.amenities-page h1,
+.amenities-page h2,
+.amenities-page h3 {
+    font-family: var(--amenities-font-heading);
+    font-weight: 500;
+    line-height: 1.2;
+}
+.amenities-page section {
+    position: relative;
+}
+/* =========================================================
+   3. HEADER AND BRAND
+========================================================= */
+.amenities-header {
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+    min-height: 78px;
+    background-color: var(--amenities-midnight-navy);
+    border-bottom: 1px solid rgba(216, 180, 119, 0.3);
+}
+.amenities-header-container {
+    width: min(100% - 80px, var(--amenities-container-width));
+    min-height: 78px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+.amenities-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.amenities-brand-symbol,
+.amenities-footer-brand-symbol {
+    color: var(--amenities-champagne-gold);
+    font-family: var(--amenities-font-heading);
+    font-size: 2.7rem;
+    line-height: 1;
+    letter-spacing: -0.12em;
+    font-weight: 500;
+}
+.amenities-brand-name,
+.amenities-footer-brand-name {
+    display: flex;
+    flex-direction: column;
+    color: var(--amenities-champagne-gold);
+    font-family: var(--amenities-font-heading);
+    font-size: 1rem;
+    letter-spacing: 0.11em;
+    line-height: 1.2;
+}
+.amenities-menu-toggle {
+    display: none;
+}
+/* =========================================================
+   4. MAIN NAVIGATION
+========================================================= */
+.amenities-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(1rem, 2vw, 2rem);
+}
+.amenities-navigation > a:not(.amenities-enquire-button) {
+    position: relative;
+    padding-block: 0.6rem;
+    color: var(--amenities-warm-ivory);
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: color var(--amenities-transition);
+}
+.amenities-navigation > a:not(.amenities-enquire-button)::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--amenities-champagne-gold);
+    transition: width var(--amenities-transition);
+}
+.amenities-navigation > a:not(.amenities-enquire-button):hover,
+.amenities-navigation > .amenities-navigation-active {
+    color: var(--amenities-champagne-gold);
+}
+.amenities-navigation > a:not(.amenities-enquire-button):hover::after,
+.amenities-navigation > .amenities-navigation-active::after {
+    width: 100%;
+}
+.amenities-enquire-button {
+    display: inline-flex;
+    min-height: 44px;
+    min-width: 100px;
+    padding: 0.65rem 1.5rem;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--amenities-champagne-gold);
+    color: var(--amenities-midnight-navy) !important;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition:
+        background-color var(--amenities-transition),
+        transform var(--amenities-transition);
+}
+.amenities-enquire-button:hover {
+    background-color: var(--amenities-warm-ivory);
+    transform: translateY(-2px);
+}
+/* =========================================================
+   5. HERO SECTION
+========================================================= */
+.amenities-hero {
+    min-height: 330px;
+    display: flex;
+    align-items: center;
+    background-color: var(--amenities-elevated-navy);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5, 11, 18, 0.9) 0%,
+            rgba(5, 11, 18, 0.7) 36%,
+            rgba(5, 11, 18, 0.18) 75%,
+            rgba(5, 11, 18, 0.08) 100%
+        ),
+        url("images/amenities_hotel-exterior-detail_image-047.jpg");
+    background-position:
+        center,
+        center 54%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.amenities-hero-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(11, 20, 32, 0.18), transparent 35%);
+}
+.amenities-hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 120px, var(--amenities-container-width));
+    margin-inline: auto;
+    padding-block: 3rem;
+}
+.amenities-eyebrow {
+    margin-bottom: 0.4rem;
+    color: var(--amenities-champagne-gold);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.amenities-hero h1 {
+    margin-bottom: 0.55rem;
+    color: var(--amenities-warm-ivory);
+    font-size: clamp(3.5rem, 5vw, 4.25rem);
+    letter-spacing: -0.035em;
+}
+.amenities-hero-description {
+    max-width: 430px;
+    margin-bottom: 1.15rem;
+    color: var(--amenities-warm-ivory);
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+.amenities-primary-button {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 0.7rem 1.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    background-color: var(--amenities-champagne-gold);
+    color: var(--amenities-midnight-navy) !important;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition:
+        background-color var(--amenities-transition),
+        transform var(--amenities-transition);
+}
+.amenities-primary-button:hover {
+    background-color: var(--amenities-warm-ivory);
+    transform: translateY(-2px);
+}
+.amenities-primary-button span {
+    font-size: 1.2em;
+    line-height: 1;
+}
+/* =========================================================
+   6. OUR FACILITIES SECTION
+========================================================= */
+.amenities-facilities-section {
+    padding: 1.25rem max(40px, calc((100% - 1320px) / 2)) 1.75rem;
+    background-color: var(--amenities-midnight-navy);
+    border-bottom: var(--amenities-border);
+}
+.amenities-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.2rem;
+}
+.amenities-section-heading h2 {
+    margin: 0;
+    color: var(--amenities-champagne-gold);
+    font-size: clamp(1.9rem, 3vw, 2.4rem);
+    text-align: center;
+    white-space: nowrap;
+}
+.amenities-heading-line {
+    flex: 1;
+    max-width: 420px;
+    height: 1px;
+    background-color: var(--amenities-antique-gold);
+}
+.amenities-facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+.amenities-facility-card {
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--amenities-elevated-navy);
+    border: var(--amenities-border);
+    transition:
+        border-color var(--amenities-transition),
+        transform var(--amenities-transition),
+        box-shadow var(--amenities-transition);
+}
+.amenities-facility-card:hover {
+    border-color: var(--amenities-champagne-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+.amenities-facility-image-link {
+    display: block;
+    overflow: hidden;
+    background-color: var(--amenities-elevated-navy);
+}
+.amenities-facility-image {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    transition: transform 500ms ease;
+}
+.amenities-facility-card:hover .amenities-facility-image {
+    transform: scale(1.045);
+}
+.amenities-facility-content {
+    flex: 1;
+    padding: 0.8rem 0.85rem 0.9rem;
+}
+.amenities-facility-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.35rem;
+}
+.amenities-facility-icon {
+    flex-shrink: 0;
+    color: var(--amenities-champagne-gold);
+    font-size: 1.7rem;
+    line-height: 1;
+}
+.amenities-facility-title-row h3 {
+    margin: 0;
+    color: var(--amenities-warm-ivory);
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+}
+.amenities-facility-content > p {
+    margin: 0 0 0 2.35rem;
+    color: var(--amenities-muted-stone);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+.amenities-facility-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    gap: 0.35rem;
+    margin: 0.5rem 0 0 2.35rem;
+    color: var(--amenities-champagne-gold);
+    font-size: 0.83rem;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+    transition: color var(--amenities-transition);
+}
+.amenities-facility-link:hover {
+    color: var(--amenities-warm-ivory);
+}
+/* =========================================================
+   7. MORE THAN A STAY FEATURE
+========================================================= */
+.amenities-feature-section {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    min-height: 185px;
+    background-color: var(--amenities-elevated-navy);
+    border-bottom: var(--amenities-border);
+}
+.amenities-feature-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1.75rem max(1.5rem, calc((100vw - 1320px) / 2));
+    padding-right: 1rem;
+}
+.amenities-feature-eyebrow {
+    margin-bottom: 0.3rem;
+    color: var(--amenities-champagne-gold);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.amenities-feature-content h2 {
+    margin-bottom: 0.3rem;
+    color: var(--amenities-champagne-gold);
+    font-size: clamp(1.8rem, 2.7vw, 2.2rem);
+}
+.amenities-feature-content > p:not(.amenities-feature-eyebrow) {
+    max-width: 470px;
+    margin-bottom: 0.8rem;
+    color: var(--amenities-warm-ivory);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.amenities-feature-content .amenities-primary-button {
+    min-height: 38px;
+    padding: 0.5rem 1.25rem;
+}
+.amenities-feature-image-wrapper {
+    position: relative;
+    min-height: 185px;
+    overflow: hidden;
+}
+.amenities-feature-image-wrapper::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 0;
+    width: 25%;
+    background: linear-gradient(90deg, var(--amenities-elevated-navy), transparent);
+}
+.amenities-feature-image {
+    width: 100%;
+    height: 100%;
+    min-height: 185px;
+    object-fit: cover;
+    object-position: center 55%;
+}
+/* =========================================================
+   8. AMENITY HIGHLIGHTS STRIP
+========================================================= */
+.amenities-highlights-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    padding: 0.8rem max(40px, calc((100% - 1320px) / 2));
+    background-color: var(--amenities-midnight-navy);
+    border-bottom: var(--amenities-border);
+}
+.amenities-highlight-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    min-width: 0;
+    padding: 0.4rem 0.65rem;
+}
+.amenities-highlight-icon {
+    flex-shrink: 0;
+    color: var(--amenities-champagne-gold);
+    font-size: 1.8rem;
+    line-height: 1;
+}
+.amenities-highlight-item p {
+    margin: 0;
+    color: var(--amenities-warm-ivory);
+    font-family: var(--amenities-font-heading);
+    font-size: 0.95rem;
+}
+/* =========================================================
+   9. FOOTER
+========================================================= */
+.amenities-footer {
+    background-color: var(--amenities-midnight-navy);
+}
+.amenities-footer-main {
+    width: min(100% - 80px, var(--amenities-container-width));
+    min-height: 76px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1rem;
+}
+.amenities-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+.amenities-footer-brand-symbol {
+    font-size: 2.2rem;
+}
+.amenities-footer-brand-name {
+    font-size: 0.83rem;
+}
+.amenities-footer-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+.amenities-footer-navigation a {
+    color: var(--amenities-warm-ivory);
+    font-size: 0.75rem;
+    transition: color var(--amenities-transition);
+}
+.amenities-footer-navigation a:hover,
+.amenities-footer-navigation a[aria-current="page"] {
+    color: var(--amenities-champagne-gold);
+}
+.amenities-footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    color: var(--amenities-champagne-gold);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+.amenities-footer-contact a:hover {
+    color: var(--amenities-warm-ivory);
+}
+.amenities-footer-social {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-left: 1rem;
+    border-left: 1px solid rgba(117, 99, 68, 0.5);
+}
+.amenities-footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 32px;
+    color: var(--amenities-champagne-gold);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition:
+        color var(--amenities-transition),
+        transform var(--amenities-transition);
+}
+.amenities-footer-social a:hover {
+    color: var(--amenities-warm-ivory);
+    transform: translateY(-2px);
+}
+.amenities-footer-bottom {
+    padding: 0.4rem 1rem 0.65rem;
+    text-align: center;
+}
+.amenities-footer-bottom p {
+    margin: 0;
+    color: var(--amenities-muted-stone);
+    font-size: 0.7rem;
+}
+/* =========================================================
+   10. LARGE DESKTOP
+========================================================= */
+@media (min-width: 1440px) {
+    .amenities-hero {
+        min-height: 340px;
+    }
+    .amenities-facility-image {
+        height: 145px;
+    }
+    .amenities-facility-content {
+        padding: 0.9rem 1rem 1rem;
+    }
+}
+/* =========================================================
+   11. COMPACT DESKTOP
+========================================================= */
+@media (max-width: 1279px) {
+    .amenities-header-container {
+        width: calc(100% - 48px);
+        gap: 1.25rem;
+    }
+    .amenities-brand {
+        gap: 0.5rem;
+    }
+    .amenities-brand-symbol {
+        font-size: 2.3rem;
+    }
+    .amenities-brand-name {
+        font-size: 0.85rem;
+    }
+    .amenities-navigation {
+        gap: 1rem;
+    }
+    .amenities-navigation > a:not(.amenities-enquire-button) {
+        font-size: 0.86rem;
+    }
+    .amenities-facilities-section {
+        padding-inline: 24px;
+    }
+    .amenities-facilities-grid {
+        gap: 1rem;
+    }
+    .amenities-facility-content {
+        padding-inline: 0.65rem;
+    }
+    .amenities-facility-content > p,
+    .amenities-facility-link {
+        margin-left: 0;
+    }
+    .amenities-facility-title-row {
+        gap: 0.45rem;
+    }
+    .amenities-facility-title-row h3 {
+        font-size: 1rem;
+    }
+    .amenities-facility-icon {
+        font-size: 1.4rem;
+    }
+    .amenities-footer-main {
+        width: calc(100% - 48px);
+        gap: 1rem;
+    }
+    .amenities-footer-navigation {
+        gap: 0.65rem;
+    }
+    .amenities-footer-social {
+        gap: 0.4rem;
+        padding-left: 0.6rem;
+    }
+}
+/* =========================================================
+   12. TABLET AND SMALL LAPTOP
+========================================================= */
+@media (max-width: 1023px) {
+    .amenities-header-container {
+        min-height: 76px;
+    }
+    .amenities-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        width: 46px;
+        height: 46px;
+        padding: 10px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--amenities-champagne-gold);
+        cursor: pointer;
+    }
+    .amenities-menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: var(--amenities-champagne-gold);
+        transition:
+            transform var(--amenities-transition),
+            opacity var(--amenities-transition);
+    }
+    .amenities-menu-toggle[aria-expanded="true"] span:first-child {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .amenities-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+    .amenities-menu-toggle[aria-expanded="true"] span:last-child {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    .amenities-navigation {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 0;
+        padding: 0 24px;
+        overflow: hidden;
+        visibility: hidden;
+        background-color: var(--amenities-midnight-navy);
+        border-bottom: 1px solid transparent;
+        opacity: 0;
+        transition:
+            max-height 350ms ease,
+            padding 250ms ease,
+            opacity 250ms ease,
+            visibility 250ms ease,
+            border-color 250ms ease;
+    }
+    .amenities-navigation.amenities-navigation-open {
+        max-height: 600px;
+        padding-block: 0.75rem 1.25rem;
+        visibility: visible;
+        opacity: 1;
+        border-bottom-color: var(--amenities-antique-gold);
+    }
+    .amenities-navigation > a:not(.amenities-enquire-button) {
+        padding: 0.8rem 0;
+        border-bottom: 1px solid rgba(117, 99, 68, 0.25);
+    }
+    .amenities-navigation > a:not(.amenities-enquire-button)::after {
+        display: none;
+    }
+    .amenities-enquire-button {
+        align-self: flex-start;
+        margin-top: 1rem;
+    }
+    .amenities-hero-content {
+        width: calc(100% - 80px);
+    }
+    .amenities-facilities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+    .amenities-facility-image {
+        height: 180px;
+    }
+    .amenities-facility-content {
+        padding: 1rem;
+    }
+    .amenities-facility-title-row h3 {
+        font-size: 1.2rem;
+    }
+    .amenities-facility-content > p {
+        margin-left: 2.1rem;
+        font-size: 0.9rem;
+    }
+    .amenities-facility-link {
+        margin-left: 2.1rem;
+    }
+    .amenities-feature-section {
+        grid-template-columns: 45% 55%;
+    }
+    .amenities-feature-content {
+        padding: 1.5rem 1.5rem 1.5rem 2rem;
+    }
+    .amenities-highlights-section {
+        padding-inline: 24px;
+    }
+    .amenities-highlight-item {
+        gap: 0.5rem;
+        padding-inline: 0.35rem;
+    }
+    .amenities-highlight-item p {
+        font-size: 0.85rem;
+    }
+    .amenities-highlight-icon {
+        font-size: 1.5rem;
+    }
+    .amenities-footer-main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+    .amenities-footer-navigation {
+        justify-content: flex-end;
+    }
+    .amenities-footer-contact {
+        align-items: flex-start;
+    }
+    .amenities-footer-social {
+        justify-content: flex-end;
+        border-left: none;
+        padding-left: 0;
+    }
+}
+/* =========================================================
+   13. MOBILE LAYOUT
+========================================================= */
+@media (max-width: 767px) {
+    html {
+        scroll-padding-top: 76px;
+    }
+    .amenities-header {
+        min-height: 72px;
+    }
+    .amenities-header-container {
+        width: calc(100% - 40px);
+        min-height: 72px;
+    }
+    .amenities-brand-symbol {
+        font-size: 2.2rem;
+    }
+    .amenities-brand-name {
+        font-size: 0.85rem;
+    }
+    .amenities-navigation {
+        padding-inline: 20px;
+    }
+    .amenities-hero {
+        min-height: 340px;
+        align-items: flex-end;
+        background-image:
+            linear-gradient(
+                0deg,
+                rgba(5, 11, 18, 0.96) 0%,
+                rgba(5, 11, 18, 0.76) 43%,
+                rgba(5, 11, 18, 0.2) 100%
+            ),
+            url("images/amenities_hotel-exterior-detail_image-047.jpg");
+        background-position: center, center;
+    }
+    .amenities-hero-content {
+        width: 100%;
+        padding: 3rem 24px 2rem;
+    }
+    .amenities-eyebrow {
+        margin-bottom: 0.45rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+    }
+    .amenities-hero h1 {
+        margin-bottom: 0.6rem;
+        font-size: clamp(2.5rem, 9vw, 3rem);
+    }
+    .amenities-hero-description {
+        max-width: 390px;
+        margin-bottom: 1rem;
+        font-size: 0.98rem;
+        line-height: 1.55;
+    }
+    .amenities-primary-button {
+        min-height: 46px;
+        padding: 0.7rem 1.1rem;
+        font-size: 0.88rem;
+    }
+    .amenities-facilities-section {
+        padding: 2rem 20px 2.25rem;
+    }
+    .amenities-section-heading {
+        gap: 0.8rem;
+        margin-bottom: 1.25rem;
+    }
+    .amenities-section-heading h2 {
+        font-size: clamp(1.65rem, 6vw, 2rem);
+    }
+    .amenities-heading-line {
+        min-width: 15px;
+    }
+    .amenities-facilities-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.85rem;
+    }
+    .amenities-facility-card {
+        display: grid;
+        grid-template-columns: 39% minmax(0, 1fr);
+        min-height: 125px;
+    }
+    .amenities-facility-image-link {
+        height: 100%;
+        min-height: 125px;
+    }
+    .amenities-facility-image {
+        width: 100%;
+        height: 100%;
+        min-height: 125px;
+        object-fit: cover;
+    }
+    .amenities-facility-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0.75rem 0.8rem;
+    }
+    .amenities-facility-title-row {
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 0.25rem;
+    }
+    .amenities-facility-icon {
+        font-size: 1.35rem;
+    }
+    .amenities-facility-title-row h3 {
+        font-size: clamp(1rem, 4vw, 1.15rem);
+        line-height: 1.25;
+    }
+    .amenities-facility-content > p {
+        margin: 0;
+        font-size: 0.82rem;
+        line-height: 1.4;
+    }
+    .amenities-facility-link {
+        align-self: flex-start;
+        margin: 0.35rem 0 0;
+        font-size: 0.8rem;
+    }
+    .amenities-feature-section {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+    }
+    .amenities-feature-content {
+        order: 1;
+        padding: 2rem 24px 1.75rem;
+    }
+    .amenities-feature-eyebrow {
+        font-size: 0.68rem;
+    }
+    .amenities-feature-content h2 {
+        font-size: clamp(1.8rem, 7vw, 2.15rem);
+    }
+    .amenities-feature-content > p:not(.amenities-feature-eyebrow) {
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+    .amenities-feature-image-wrapper {
+        order: 2;
+        min-height: 210px;
+    }
+    .amenities-feature-image-wrapper::before {
+        inset: 0 0 auto;
+        width: 100%;
+        height: 20%;
+        background: linear-gradient(180deg, var(--amenities-elevated-navy), transparent);
+    }
+    .amenities-feature-image {
+        min-height: 210px;
+        max-height: 260px;
+    }
+    .amenities-highlights-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem 0.35rem;
+        padding: 1.25rem 20px;
+    }
+    .amenities-highlight-item {
+        justify-content: flex-start;
+        gap: 0.65rem;
+        padding: 0.5rem 0.25rem;
+    }
+    .amenities-highlight-icon {
+        font-size: 1.5rem;
+    }
+    .amenities-highlight-item p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+    .amenities-footer-main {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.25rem;
+        padding: 1.75rem 24px 1.25rem;
+    }
+    .amenities-footer-brand {
+        align-self: flex-start;
+    }
+    .amenities-footer-brand-symbol {
+        font-size: 2.4rem;
+    }
+    .amenities-footer-brand-name {
+        font-size: 0.85rem;
+    }
+    .amenities-footer-navigation {
+        justify-content: flex-start;
+        gap: 0.7rem 1rem;
+    }
+    .amenities-footer-navigation a {
+        font-size: 0.83rem;
+    }
+    .amenities-footer-contact {
+        align-items: flex-start;
+        gap: 0.2rem;
+        font-size: 0.9rem;
+    }
+    .amenities-footer-social {
+        justify-content: flex-start;
+        gap: 0.75rem;
+    }
+    .amenities-footer-social a {
+        min-width: 36px;
+        min-height: 36px;
+        border: 1px solid var(--amenities-antique-gold);
+    }
+    .amenities-footer-bottom {
+        padding: 0.75rem 20px 1rem;
+        border-top: 1px solid rgba(117, 99, 68, 0.45);
+    }
+    .amenities-footer-bottom p {
+        font-size: 0.72rem;
+    }
+}
+/* =========================================================
+   14. SMALL MOBILE
+========================================================= */
+@media (max-width: 380px) {
+    .amenities-header-container {
+        width: calc(100% - 28px);
+    }
+    .amenities-brand {
+        gap: 0.4rem;
+    }
+    .amenities-brand-symbol {
+        font-size: 1.95rem;
+    }
+    .amenities-brand-name {
+        font-size: 0.75rem;
+        letter-spacing: 0.09em;
+    }
+    .amenities-menu-toggle {
+        width: 42px;
+        height: 42px;
+    }
+    .amenities-hero-content {
+        padding-inline: 20px;
+    }
+    .amenities-hero {
+        min-height: 330px;
+    }
+    .amenities-hero h1 {
+        font-size: 2.4rem;
+    }
+    .amenities-hero-description {
+        font-size: 0.92rem;
+    }
+    .amenities-facilities-section {
+        padding-inline: 14px;
+    }
+    .amenities-facility-card {
+        grid-template-columns: 36% minmax(0, 1fr);
+    }
+    .amenities-facility-content {
+        padding: 0.6rem;
+    }
+    .amenities-facility-title-row {
+        gap: 0.35rem;
+    }
+    .amenities-facility-title-row h3 {
+        font-size: 0.94rem;
+    }
+    .amenities-facility-icon {
+        font-size: 1.15rem;
+    }
+    .amenities-facility-content > p {
+        font-size: 0.77rem;
+    }
+    .amenities-facility-link {
+        font-size: 0.76rem;
+    }
+    .amenities-feature-content {
+        padding-inline: 20px;
+    }
+    .amenities-highlights-section {
+        padding-inline: 12px;
+    }
+    .amenities-highlight-item {
+        gap: 0.45rem;
+    }
+    .amenities-highlight-item p {
+        font-size: 0.8rem;
+    }
+    .amenities-footer-main {
+        padding-inline: 20px;
+    }
+}
+/* =========================================================
+   15. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    .amenities-page *,
+    .amenities-page *::before,
+    .amenities-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================================
+   VISUAL POLISH — PREMIUM RADII, SHADOWS & INTERACTIONS
+   Layout-specific shapes stay restrained; controls are more rounded.
+========================================================= */
+body.amenities-page :is(button, .home-booking-button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]) {
+    border-radius: var(--radius-pill, 999px);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+body.amenities-page :is(button, [class*="-button"], [class*="-btn"], [class*="-action"], [class*="-enquire"], [class*="-enquiry"], [class*="-cta"]):hover {
+    box-shadow: var(--shadow-gold-glow, 0 8px 24px rgba(216, 180, 119, 0.16));
+}
+body.amenities-page :is(input, select, textarea) {
+    border-radius: var(--radius-sm, 8px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+body.amenities-page :is(input, select, textarea):focus {
+    border-color: var(--color-champagne-gold, #d8b477);
+    box-shadow: 0 0 0 3px rgba(216, 180, 119, 0.12);
+    outline: none;
+}
+body.amenities-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-detail-item"], [class*="-treatment-card"], [class*="-facility-card"], [class*="-room-card"], [class*="-feature-card"]) {
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.24));
+    transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+body.amenities-page :is([class*="-card"], [class*="-tile"], [class*="-panel"], [class*="-benefit"], [class*="-treatment-card"], [class*="-facility-card"]):hover {
+    box-shadow: var(--shadow-card-hover, 0 18px 42px rgba(0, 0, 0, 0.34));
+}
+body.amenities-page main :is([class*="-card"] img, [class*="-image"], [class*="-photo"], [class*="-gallery"] img) {
+    border-radius: var(--radius-md, 12px);
+}
+body.amenities-page main :is([class*="-hero-image"], [class*="-feature-image"], [class*="-gallery-image"]) {
+    overflow: hidden;
+}
+body.amenities-page main :is(a, button):focus-visible {
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    body.amenities-page :is(button, [class*="-button"], [class*="-card"], [class*="-panel"], [class*="-tile"]) {
+        transition: none;
+    }
+}
+
